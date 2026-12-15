@@ -1,23 +1,18 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import type { IScannerControls } from "@zxing/browser";
 import {
   ArrowUpRight,
   CalendarCheck2,
-  CalendarHeart,
   Camera,
   CircleCheckBig,
-  ClipboardList,
   Clock,
   Eye,
-  LayoutDashboard,
   Lock,
-  LogOut,
   Mail,
   MapPin,
   Menu,
   Phone,
-  RefreshCw,
   Save,
   ScanLine,
   Settings,
@@ -31,17 +26,10 @@ import {
 import RichText from "./RichText";
 import HealthEventBoard from "./HealthEventBoard";
 import DoctorPageShell from "./DoctorPageShell";
-import {
-  APP_UPDATE_RESULT_EVENT,
-  CHECK_APP_UPDATE_EVENT,
-  type AppUpdateResult,
-} from "./pwaEvents";
 import { firstHttpUrl, firstPhotoUrl, isVideoUrl, previewImageForUrl } from "./richTextUtils";
-import { useMenuAccess } from "./menuAccess";
 import ShareStoryButton from "./ShareStoryButton";
 import { attendanceTokenFromQr } from "./attendanceQr";
 import { appointmentCardExpired } from "./appointmentCardState";
-import { useActiveAppointmentCount } from "./useActiveAppointmentCount";
 import RegistrationAnswersEditor, {
   type EditableRegistrationAnswer,
   type EditableRegistrationField,
@@ -162,61 +150,15 @@ const authHeaders = () => ({
   "Content-Type": "application/json",
   Authorization: `Bearer ${token()}`,
 });
-type SidebarAccount = {
-  organizationLevel?: string | null;
-  harmonyGroup?: { name: string } | null;
-  mutualLoveGroup?: { name: string } | null;
-  cooperationUnit?: { name: string } | null;
-};
-export function AudienceSidebar({
-  active,
-}: {
+export function AudienceSidebar({ active }: {
   active: "overview" | "people" | "health" | "appointments" | "settings" | "photos";
 }) {
   const u = session()?.user;
-  const visible = useMenuAccess();
   const isDoctor = u?.role === "DOCTOR";
-  const appointmentsVisible = !visible.loading && visible("appointments");
-  const appointmentCount = useActiveAppointmentCount(token(), isDoctor, appointmentsVisible);
-  const [account, setAccount] = useState<SidebarAccount | null>(null);
-  const [canAccessRegistrations, setCanAccessRegistrations] = useState(false);
-  const [updateResult, setUpdateResult] = useState<AppUpdateResult | null>(
-    null,
-  );
   const [menuOpen, setMenuOpen] = useState(false);
-  useEffect(() => {
-    if (!u) return;
-    fetch("/api/me", { headers: { Authorization: `Bearer ${token()}` } })
-      .then((response) => (response.ok ? response.json() : null))
-      .then(setAccount)
-      .catch(() => setAccount(null));
-  }, [u?.id]);
-  useEffect(() => {
-    if (!u) return;
-    fetch("/api/registrations/capability", {
-      headers: { Authorization: `Bearer ${token()}` },
-    })
-      .then((response) => (response.ok ? response.json() : null))
-      .then((capability) =>
-        setCanAccessRegistrations(Boolean(capability?.canAccess)),
-      )
-      .catch(() => setCanAccessRegistrations(false));
-  }, [u?.id]);
-  useEffect(() => {
-    let clearResult = 0;
-    const receiveResult = (event: Event) => {
-      const detail = (event as CustomEvent<AppUpdateResult>).detail;
-      setUpdateResult(detail);
-      window.clearTimeout(clearResult);
-      if (detail.status === "latest" || detail.status === "error")
-        clearResult = window.setTimeout(() => setUpdateResult(null), 5000);
-    };
-    window.addEventListener(APP_UPDATE_RESULT_EVENT, receiveResult);
-    return () => {
-      window.clearTimeout(clearResult);
-      window.removeEventListener(APP_UPDATE_RESULT_EVENT, receiveResult);
-    };
-  }, []);
+  const { pathname } = useLocation();
+
+  useEffect(() => setMenuOpen(false), [pathname, active]);
   useEffect(() => {
     if (!menuOpen) return;
     const closeOnEscape = (event: KeyboardEvent) => {
@@ -236,29 +178,6 @@ export function AudienceSidebar({
     return () =>
       window.removeEventListener("local-news:open-reader-menu", openMenu);
   }, []);
-  const updating =
-    updateResult?.status === "checking" || updateResult?.status === "updating";
-  const updateLabel =
-    updateResult?.status === "checking"
-      ? "Checking…"
-      : updateResult?.status === "updating"
-        ? "Updating…"
-        : updateResult?.status === "latest"
-          ? "Up to date"
-          : updateResult?.status === "error"
-            ? "Try again"
-            : "Update App";
-  const roleLabel =
-    u?.role === "DADE" || u?.role === "AUDIENCE"
-      ? "DaDe"
-      : (u?.role || "Reader")
-          .replaceAll("_", " ")
-          .toLowerCase()
-          .replace(/\b\w/g, (letter) => letter.toUpperCase());
-  const logout = () => {
-    localStorage.removeItem("ln_session");
-    location.href = "/login";
-  };
   return (
     <>
       <button
@@ -293,82 +212,7 @@ export function AudienceSidebar({
             LOCAL NEWS<small>{isDoctor ? "DOCTOR DESK" : "READER DESK"}</small>
           </div>
         </Link>
-        <div className="workspace audienceAccountWorkspace">
-          <small>MY ACCOUNT</small>
-          <b>{u?.name || "Audience Reader"}</b>
-          <span>{roleLabel}</span>
-        </div>
-        {visible("overview") && <Link
-          className={`audienceSidebarLink${active === "overview" ? " active" : ""}`}
-          to="/newsroom"
-          onClick={() => setMenuOpen(false)}
-        >
-          <LayoutDashboard />
-          Overview
-        </Link>}
-        {visible("people") && account?.organizationLevel === "COOPERATION_LEADER" && (
-          <Link
-            className={`audienceSidebarLink${active === "people" ? " active" : ""}`}
-            to="/newsroom/people"
-            onClick={() => setMenuOpen(false)}
-          >
-            <Users />
-            People
-          </Link>
-        )}
-        {visible("registrations") && canAccessRegistrations && (
-          <Link
-            className="audienceSidebarLink"
-            to="/newsroom/registrations"
-            onClick={() => setMenuOpen(false)}
-          >
-            <ClipboardList />
-            Registration
-          </Link>
-        )}
-        {visible("talk_with_doc") && <Link
-          className={`audienceSidebarLink${active === "health" ? " active" : ""}`}
-          to="/newsroom/health-services"
-          onClick={() => setMenuOpen(false)}
-        >
-          <CalendarHeart />
-          Talk With Doc
-        </Link>}
-        {visible("appointments") && <Link
-          className={`audienceSidebarLink${active === "appointments" ? " active" : ""}`}
-          to={
-            isDoctor
-              ? "/newsroom/doctor/appointments"
-              : "/newsroom/appointments"
-          }
-          onClick={() => setMenuOpen(false)}
-        >
-          <CalendarCheck2 />
-          Appointments/Orders{appointmentCount > 0 && <em>{appointmentCount}</em>}
-        </Link>}
-        {visible("settings") && <Link
-          className={`audienceSidebarLink${active === "settings" ? " active" : ""}`}
-          to="/newsroom/settings"
-          onClick={() => setMenuOpen(false)}
-        >
-          <Settings />
-          Settings
-        </Link>}
-        {visible("logout") && <button className="audienceLogoutButton" onClick={logout}>
-          <LogOut />
-          Logout
-        </button>}
-        {visible("update_app") && <><button
-          className="audienceUpdateButton"
-          disabled={updating}
-          onClick={() =>
-            window.dispatchEvent(new Event(CHECK_APP_UPDATE_EVENT))
-          }
-        >
-          <RefreshCw className={updating ? "spinning" : ""} />
-          {updateLabel}
-        </button>
-        <small className="audienceAppVersion">Version {__APP_VERSION__}</small></>}
+        <div className="workspace audienceAccountWorkspace" />
       </aside>
     </>
   );

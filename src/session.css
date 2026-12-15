@@ -41,3 +41,22 @@
   }
 }
 .sessionUnifiedSidebar > :not(.brand):not(.workspace):not(.sessionCommonSidebarPortal){display:none!important}
+.audienceAccountWorkspace:empty{display:none!important}
+
+@media(max-width:850px){
+  .dash > aside.audienceSidebar,
+  .dash > aside.sessionMobileSidebarOpen{
+    overscroll-behavior-y:contain;
+  }
+  /* Keep each item at its natural height; the drawer scrolls as a whole. */
+  .dash > aside.audienceSidebar > *,
+  .dash > aside.sessionMobileSidebarOpen > *,
+  .dash > aside :is(.sessionCommonSidebarPortal,.adminUnifiedSidebarPortal) > *{
+    flex-shrink:0;
+  }
+  .dash > aside.audienceSidebar.open .adminWorkspacePortal b,
+  .dash > aside.audienceSidebar.open .adminWorkspacePortal small,
+  .dash > aside.audienceSidebar.open .sessionAccountLabel{
+    display:block;
+  }
+}

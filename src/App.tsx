@@ -1280,15 +1280,6 @@ function SessionControl() {
     menu.className = "sessionCommonSidebarPortal";
     const profile = aside.querySelector(":scope > .profile");
     profile ? aside.insertBefore(menu, profile) : aside.append(menu);
-    const brand = aside.querySelector(":scope > .brand");
-    const hidden = Array.from(aside.children).filter(
-      (child): child is HTMLElement =>
-        child instanceof HTMLElement &&
-        child !== brand &&
-        child !== workspace &&
-        child !== menu,
-    );
-    hidden.forEach((item) => item.classList.add("sessionCommonOriginal"));
     aside.classList.add("sessionUnifiedSidebar");
     let workspaceHost: HTMLElement | undefined;
     if (workspace) {
@@ -1298,7 +1289,6 @@ function SessionControl() {
     }
     setHosts({ menu, workspace: workspaceHost });
     return () => {
-      hidden.forEach((item) => item.classList.remove("sessionCommonOriginal"));
       menu.remove();
       workspaceHost?.remove();
       aside.classList.remove(
@@ -1344,10 +1334,12 @@ function AuthenticatedHeader() {
   if (!current || !where.pathname.startsWith("/newsroom") || isStoryPreview)
     return null;
   const openMenu = () => {
-    window.dispatchEvent(new Event("local-news:open-reader-menu"));
-    document
-      .querySelector<HTMLElement>(".dash aside")
-      ?.classList.toggle("sessionMobileSidebarOpen");
+    const sidebar = document.querySelector<HTMLElement>(".dash > aside");
+    if (sidebar?.classList.contains("audienceSidebar")) {
+      window.dispatchEvent(new Event("local-news:open-reader-menu"));
+    } else {
+      sidebar?.classList.toggle("sessionMobileSidebarOpen");
+    }
   };
   return (
     <div className="readerDashboardShell sessionHeaderShell">

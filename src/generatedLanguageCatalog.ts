@@ -622,8 +622,7 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
   {
     "source": "Appointments/Orders",
     "pages": [
-      "App",
-      "Audience"
+      "App"
     ]
   },
   {
@@ -3269,7 +3268,6 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     "source": "Logout",
     "pages": [
       "App",
-      "Audience",
       "Public Header"
     ]
   },
@@ -4247,7 +4245,6 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
       "Account Management",
       "App",
       "Area Management",
-      "Audience",
       "Department Management",
       "Editorial Dashboard",
       "Healthcare Admin",
@@ -4400,7 +4397,6 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
       "Account Management",
       "App",
       "Area Management",
-      "Audience",
       "Cooperation People",
       "Department Management",
       "Editorial Dashboard",
@@ -4872,7 +4868,6 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     "source": "Registration",
     "pages": [
       "App",
-      "Audience",
       "Registration Management"
     ]
   },
@@ -5645,7 +5640,6 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
       "Account Management",
       "App",
       "Area Management",
-      "Audience",
       "Department Management",
       "Editorial Dashboard",
       "Healthcare Admin",
@@ -6695,7 +6689,6 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     "source": "Version",
     "pages": [
       "App",
-      "Audience",
       "Footer Version Controls"
     ]
   },
