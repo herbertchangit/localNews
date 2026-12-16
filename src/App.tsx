@@ -60,6 +60,7 @@ import { SelfAvatarTools, AdminAvatarTools } from "./AvatarTools";
 import StoryComposer from "./StoryComposer";
 import StoryManagement from "./StoryManagement";
 import ArticleDetail from "./ArticleDetail";
+import MyPrivateNews from "./MyPrivateNews";
 import PublicHeader from "./PublicHeader";
 import NewsletterSignup from "./NewsletterSignup";
 import RichText from "./RichText";
@@ -802,6 +803,7 @@ function SessionSidebarMenu({ current }: { current: Session }) {
         </button>
       )}
       {visible("photos") && hasTaggedPhotos && <button className={`sessionCommonSidebarButton${where.pathname === "/newsroom/photos" ? " active" : ""}`} onClick={() => go("/newsroom/photos")}><FileText />Photos / 照片</button>}
+      <Link className={`sessionCommonSidebarButton${where.pathname === "/newsroom/my-private-news" ? " active" : ""}`} to="/newsroom/my-private-news"><FileText />My Private News</Link>
       {visible("doctors") && (
         <button
           className={
@@ -1064,6 +1066,7 @@ function AdminSidebarMenu({ current }: { current: Session }) {
         </Link>
       )}
       {visible("photos") && hasTaggedPhotos && <Link className={active("/newsroom/photos")} to="/newsroom/photos"><FileText />Photos / 照片</Link>}
+      <Link className={active("/newsroom/my-private-news")} to="/newsroom/my-private-news"><FileText />My Private News</Link>
       {visible("doctors") && (
         <Link
           className={active("/newsroom/health/doctors")}
@@ -2394,6 +2397,7 @@ export default function App() {
         <Route path="/parking-pass/:token" element={<PublicParkingPass />} />
         <Route path="/login" element={<Login />} />
         <Route path="/newsroom/photos" element={<RequireAuth><MyPhotos /></RequireAuth>} />
+        <Route path="/newsroom/my-private-news" element={<RequireAuth><MyPrivateNews token={getSession()?.token || ""} /></RequireAuth>} />
         <Route
           path="/newsroom"
           element={

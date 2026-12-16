@@ -953,6 +953,12 @@ const articleForViewer = (article: any, user?: { id: string }) =>
         ...article,
         registrationForm: { ...article.registrationForm, submissions: [] },
       };
+const savedStoryInclude = (userId?: string) =>
+  userId ? { savedBy: { where: { userId }, select: { userId: true } } } : {};
+const withViewerSaveState = <T extends { savedBy?: { userId: string }[] }>(row: T) => {
+  const { savedBy, ...article } = row;
+  return { ...article, viewerSaved: Boolean(savedBy?.length) };
+};
 const richTextOptions = {
   allowedTags: [
     "p",
@@ -1616,6 +1622,8 @@ app.patch("/api/newsroom/articles/:id/photos/:photoId/tags", auth(newsroomRoles)
   r.json({ ok: true });
 });
 app.get("/api/articles", optionalAuth, async (q: Req, r) => {
+  r.vary("Authorization");
+  if (q.user) r.set("Cache-Control", "private, no-store");
   await expirePublishedArticles();
   const categoryId =
     typeof q.query.categoryId === "string" ? q.query.categoryId : undefined;
@@ -1626,13 +1634,52 @@ app.get("/api/articles", optionalAuth, async (q: Req, r) => {
       ...(await publishedVisibility(q)),
       ...(await overviewHarmonyVisibility(q.user)),
     },
-    include: articleInclude,
+    include: { ...articleInclude, ...savedStoryInclude(q.user?.id) },
     orderBy: [
       { storyDate: { sort: "desc", nulls: "last" } },
       { publishedAt: "desc" },
     ],
   });
-  r.json(articles.map((article) => articleForViewer(article, q.user)));
+  r.json(articles.map((article) => articleForViewer(withViewerSaveState(article), q.user)));
+});
+app.get("/api/me/saved-stories", auth(), async (q: Req, r) => {
+  r.set("Cache-Control", "private, no-store");
+  await expirePublishedArticles();
+  const saved = await db.savedStory.findMany({
+    where: {
+      userId: q.user!.id,
+      article: { status: ArticleStatus.PUBLISHED, ...(await publishedVisibility(q)) },
+    },
+    orderBy: [{ createdAt: "desc" }, { articleId: "asc" }],
+    select: { article: { select: {
+      id: true, slug: true, title: true, storyDate: true, publishedAt: true,
+      category: { select: { name: true } },
+    } } },
+  });
+  r.json(saved.map(({ article }) => article));
+});
+app.put("/api/me/saved-stories/:articleId", auth(), async (q: Req, r) => {
+  await expirePublishedArticles();
+  const article = await db.article.findFirst({
+    where: {
+      id: q.params.articleId,
+      status: ArticleStatus.PUBLISHED,
+      ...(await publishedVisibility(q)),
+    },
+    select: { id: true },
+  });
+  if (!article) return r.status(404).json({ error: "Story not found" });
+  await db.savedStory.createMany({
+    data: [{ articleId: article.id, userId: q.user!.id }],
+    skipDuplicates: true,
+  });
+  r.status(204).end();
+});
+app.delete("/api/me/saved-stories/:articleId", auth(), async (q: Req, r) => {
+  await db.savedStory.deleteMany({
+    where: { userId: q.user!.id, articleId: q.params.articleId },
+  });
+  r.status(204).end();
 });
 app.get(
   "/api/editor/articles",
@@ -1659,6 +1706,8 @@ app.get(
   },
 );
 app.get("/api/articles/:slug", optionalAuth, async (q: Req, r) => {
+  r.vary("Authorization");
+  if (q.user) r.set("Cache-Control", "private, no-store");
   await expirePublishedArticles();
   const current = await db.article.findFirst({
     where: {
@@ -1672,9 +1721,9 @@ app.get("/api/articles/:slug", optionalAuth, async (q: Req, r) => {
   const article = await db.article.update({
     where: { id: current.id },
     data: { views: { increment: 1 } },
-    include: articleInclude,
+    include: { ...articleInclude, ...savedStoryInclude(q.user?.id) },
   });
-  r.json(articleForViewer(article, q.user));
+  r.json(articleForViewer(withViewerSaveState(article), q.user));
 });
 const responseCategories = Object.values(ResponseCategory),
   responseCounts = (grouped: any[]) =>

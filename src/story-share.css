@@ -1,4 +1,5 @@
 .storyPrimaryActions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.savedNewsList{list-style:none;padding:0;display:grid;gap:12px}.savedNewsList li{padding:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px}.savedNewsList li>div{min-width:0;display:grid;gap:5px;overflow-wrap:anywhere}.savedNewsList a{font-weight:700;color:#174f3a}.savedNewsList small{color:#59675f}
 .shareStoryButton{appearance:none;border:0;background:transparent;color:#174f3a;display:inline-flex;align-items:center;gap:6px;width:max-content;padding:8px 0;font:700 10px 'DM Sans',sans-serif;cursor:pointer}
 .shareStoryButton:hover{color:#a13a31}
 .shareStoryButton:focus-visible{outline:2px solid #d0b474;outline-offset:4px}

@@ -28,6 +28,7 @@ import HealthEventBoard from "./HealthEventBoard";
 import DoctorPageShell from "./DoctorPageShell";
 import { firstHttpUrl, firstPhotoUrl, isVideoUrl, previewImageForUrl } from "./richTextUtils";
 import ShareStoryButton from "./ShareStoryButton";
+import SaveStoryButton from "./SaveStoryButton";
 import DailyBriefTabs from "./DailyBriefTabs";
 import { splitDailyBriefStories, type DailyBriefTab } from "./dailyBriefStories";
 import { attendanceTokenFromQr } from "./attendanceQr";
@@ -46,6 +47,7 @@ type Story = {
   imageUrl?: string | null;
   photos?: { url: string }[];
   isHeadline?: boolean;
+  viewerSaved?: boolean;
   harmony?: string | null;
   storyDate?: string | null;
   publishedAt?: string;
@@ -135,7 +137,7 @@ const authHeaders = () => ({
   Authorization: `Bearer ${token()}`,
 });
 export function AudienceSidebar({ active }: {
-  active: "overview" | "people" | "health" | "appointments" | "settings" | "photos";
+  active: "overview" | "people" | "health" | "appointments" | "settings" | "photos" | "private-news";
 }) {
   const u = session()?.user;
   const isDoctor = u?.role === "DOCTOR";
@@ -1334,6 +1336,7 @@ function AudienceDailyBriefStory({
               slug={story.slug}
               previewImage={photo}
             />
+            <SaveStoryButton key={story.id} token={token()} articleId={story.id} initiallySaved={story.viewerSaved} />
           </div>
           <div className="articleFoot">
             <b>{story.author.name}</b>

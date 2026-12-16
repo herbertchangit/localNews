@@ -71,6 +71,7 @@ model User {
   articles                  Article[]
   comments                  Comment[]
   responses                 StoryResponse[]
+  savedStories              SavedStory[]
   photoResponses            PhotoResponse[]
   doctorProfile             DoctorProfile?
   createdHealthEvents       HealthEvent[]       @relation("HealthEventCreator")
@@ -366,10 +367,23 @@ model Article {
   updatedAt   DateTime        @updatedAt
   comments    Comment[]
   responses   StoryResponse[]
+  savedBy     SavedStory[]
   photos      ArticlePhoto[]
 
   @@index([registrationFormId])
   @@index([visibilityGroupId])
+}
+
+model SavedStory {
+  userId    String
+  articleId String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  article   Article  @relation(fields: [articleId], references: [id], onDelete: Cascade)
+
+  @@id([userId, articleId])
+  @@index([userId, createdAt])
+  @@index([articleId])
 }
 
 model ArticlePhoto {

@@ -3169,6 +3169,7 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     "pages": [
       "App",
       "Audience",
+      "My Private News",
       "Story Management"
     ],
     "inlineChinese": "正在載入新聞…"
@@ -3492,6 +3493,13 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     "source": "My appointments",
     "pages": [
       "Doctor Appointments"
+    ]
+  },
+  {
+    "source": "My Private News",
+    "pages": [
+      "App",
+      "My Private News"
     ]
   },
   {
@@ -3932,6 +3940,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     "source": "No responses yet",
     "pages": [
       "Article Detail"
+    ]
+  },
+  {
+    "source": "No saved stories yet.",
+    "pages": [
+      "My Private News"
     ]
   },
   {
@@ -4935,6 +4949,13 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     "inlineChinese": "移除"
   },
   {
+    "source": "Remove from My Private News",
+    "pages": [
+      "My Private News",
+      "Save Story Button"
+    ]
+  },
+  {
     "source": "Remove headline",
     "pages": [
       "Story Management"
@@ -4959,7 +4980,8 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
   {
     "source": "Removing…",
     "pages": [
-      "My Photos"
+      "My Photos",
+      "My Private News"
     ],
     "inlineChinese": "移除中…"
   },
@@ -5281,6 +5303,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     "source": "Save slot",
     "pages": [
       "Doctor Settings"
+    ]
+  },
+  {
+    "source": "Save to My Private News",
+    "pages": [
+      "Save Story Button"
     ]
   },
   {
@@ -5902,6 +5930,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     "source": "Stories requiring your attention",
     "pages": [
       "App"
+    ]
+  },
+  {
+    "source": "Stories you save here are visible only to you.",
+    "pages": [
+      "My Private News"
     ]
   },
   {
