@@ -1027,12 +1027,6 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     ]
   },
   {
-    "source": "Choose another news category or return to all published stories.",
-    "pages": [
-      "App"
-    ]
-  },
-  {
     "source": "Choose one response. You can change it at any time.",
     "pages": [
       "Article Detail"
@@ -1520,7 +1514,7 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
   {
     "source": "Daily Brief story date",
     "pages": [
-      "Audience"
+      "Daily Brief Tabs"
     ]
   },
   {
@@ -2483,7 +2477,7 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
   {
     "source": "Future activities",
     "pages": [
-      "Audience"
+      "Daily Brief Tabs"
     ]
   },
   {
@@ -3491,7 +3485,6 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     "source": "MY ACCOUNT",
     "pages": [
       "App",
-      "Audience",
       "Reader Settings"
     ]
   },
@@ -3860,6 +3853,7 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
   {
     "source": "No future activities in this category.",
     "pages": [
+      "App",
       "Audience"
     ]
   },
@@ -3929,12 +3923,6 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     "inlineChinese": "暂无预登记。"
   },
   {
-    "source": "No published stories in",
-    "pages": [
-      "App"
-    ]
-  },
-  {
     "source": "No registration forms yet",
     "pages": [
       "Registration Management"
@@ -3969,6 +3957,7 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
   {
     "source": "No up-to-date stories in this category.",
     "pages": [
+      "App",
       "Audience"
     ]
   },
@@ -5734,12 +5723,6 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     "source": "Short text",
     "pages": [
       "Registration Management"
-    ]
-  },
-  {
-    "source": "Show all stories",
-    "pages": [
-      "App"
     ]
   },
   {

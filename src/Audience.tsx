@@ -28,6 +28,8 @@ import HealthEventBoard from "./HealthEventBoard";
 import DoctorPageShell from "./DoctorPageShell";
 import { firstHttpUrl, firstPhotoUrl, isVideoUrl, previewImageForUrl } from "./richTextUtils";
 import ShareStoryButton from "./ShareStoryButton";
+import DailyBriefTabs from "./DailyBriefTabs";
+import { splitDailyBriefStories, type DailyBriefTab } from "./dailyBriefStories";
 import { attendanceTokenFromQr } from "./attendanceQr";
 import { appointmentCardExpired } from "./appointmentCardState";
 import RegistrationAnswersEditor, {
@@ -82,24 +84,6 @@ function StoryRegistrationParticipants({ story }: { story: Story }) {
   );
 }
 type NewsCategory = { id: string; name: string; slug: string };
-type DailyBriefTab = "current" | "future";
-
-function localCalendarDateKey(value: string | Date) {
-  const date = value instanceof Date ? value : new Date(value);
-  if (Number.isNaN(date.getTime())) return "";
-  return [
-    date.getFullYear(),
-    String(date.getMonth() + 1).padStart(2, "0"),
-    String(date.getDate()).padStart(2, "0"),
-  ].join("-");
-}
-
-function isFutureStory(story: Story, todayKey: string) {
-  const dateKey = localCalendarDateKey(
-    story.storyDate || story.publishedAt || new Date(),
-  );
-  return Boolean(dateKey && dateKey > todayKey);
-}
 
 type Me = {
   id: string;
@@ -1404,11 +1388,7 @@ export function AudienceHomepageDashboard() {
       current = false;
     };
   }, [selectedCategory]);
-  const todayKey = localCalendarDateKey(new Date()),
-    upToDateStories = stories.filter(
-      (story) => !isFutureStory(story, todayKey),
-    ),
-    futureStories = stories.filter((story) => isFutureStory(story, todayKey)),
+  const { current: upToDateStories, future: futureStories } = splitDailyBriefStories(stories),
     tabStories =
       dailyBriefTab === "future" ? futureStories : upToDateStories,
     headline = tabStories.find((story) => story.isHeadline),
@@ -1445,24 +1425,8 @@ export function AudienceHomepageDashboard() {
             </button>
           ))}
         </nav>
-        <nav className="dailyBriefTabs" aria-label="Daily Brief story date">
-          <button
-            className={dailyBriefTab === "current" ? "active" : ""}
-            aria-pressed={dailyBriefTab === "current"}
-            onClick={() => setDailyBriefTab("current")}
-          >
-            <span>Up-To-Date</span>
-            <small>{upToDateStories.length}</small>
-          </button>
-          <button
-            className={dailyBriefTab === "future" ? "active" : ""}
-            aria-pressed={dailyBriefTab === "future"}
-            onClick={() => setDailyBriefTab("future")}
-          >
-            <span>Future activities</span>
-            <small>{futureStories.length}</small>
-          </button>
-        </nav>
+        <DailyBriefTabs selected={dailyBriefTab} onSelect={setDailyBriefTab}
+          counts={{ current: upToDateStories.length, future: futureStories.length }} />
         {busy ? (
           <div className="panel emptyState">Loading stories…</div>
         ) : error ? (

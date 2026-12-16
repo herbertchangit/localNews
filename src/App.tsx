@@ -94,6 +94,8 @@ import { LanguageDropdown } from "./I18n";
 import "./homepage-categories.css";
 import { firstHttpUrl, firstPhotoUrl, previewImageForUrl } from "./richTextUtils";
 import ShareStoryButton from "./ShareStoryButton";
+import DailyBriefTabs from "./DailyBriefTabs";
+import { splitDailyBriefStories, type DailyBriefTab } from "./dailyBriefStories";
 type NewsCategory = { id: string; name: string; slug: string };
 type Article = {
   id: string;
@@ -115,8 +117,10 @@ type Article = {
   views: number;
 };
 const homeScrollPositionKey = "ln_home_scroll_position";
-const rememberHomeScrollPosition = () => {
+const homeStoryTabKey = "ln_home_story_tab";
+const rememberHomeScrollPosition = (tab: DailyBriefTab) => {
   sessionStorage.setItem(homeScrollPositionKey, String(window.scrollY));
+  sessionStorage.setItem(homeStoryTabKey, tab);
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 };
 const fallback: Article[] = [
@@ -200,7 +204,12 @@ function Header({
     </PublicHeader>
   );
 }
-function DailyBrief({ articles }: { articles: Article[] }) {
+function DailyBrief({ articles, tab, onSelect, counts }: {
+  articles: Article[];
+  tab: DailyBriefTab;
+  onSelect: (tab: DailyBriefTab) => void;
+  counts: Record<DailyBriefTab, number>;
+}) {
   return (
     <section className="latest dailyBrief">
       <div className="sectionTitle">
@@ -214,6 +223,14 @@ function DailyBrief({ articles }: { articles: Article[] }) {
           </small>
         </div>
       </div>
+      <DailyBriefTabs selected={tab} onSelect={onSelect} counts={counts} />
+      {!articles.length && (
+        <div className="panel emptyState" aria-live="polite">
+          {tab === "future"
+            ? "No future activities in this category."
+            : "No up-to-date stories in this category."}
+        </div>
+      )}
       <div className="dailyBriefTrack">
         {articles.map((x, i) => {
           const contentUrl = firstHttpUrl(x.content),
@@ -236,7 +253,7 @@ function DailyBrief({ articles }: { articles: Article[] }) {
                 className="dailyBriefThumbLink"
                 to={`/stories/${x.slug}`}
                 aria-label={`Read ${x.title}`}
-                onClick={rememberHomeScrollPosition}
+                onClick={() => rememberHomeScrollPosition(tab)}
               >
                 <div
                   className={"thumb t" + (i % 3) + (photo ? " hasImage" : "")}
@@ -255,7 +272,7 @@ function DailyBrief({ articles }: { articles: Article[] }) {
                 <h3>
                   <Link
                     to={`/stories/${x.slug}`}
-                    onClick={rememberHomeScrollPosition}
+                    onClick={() => rememberHomeScrollPosition(tab)}
                   >
                     {x.title}
                   </Link>
@@ -266,7 +283,7 @@ function DailyBrief({ articles }: { articles: Article[] }) {
                     <Link
                       className="cardReadStory"
                       to={`/stories/${x.slug}`}
-                      onClick={rememberHomeScrollPosition}
+                      onClick={() => rememberHomeScrollPosition(tab)}
                     >
                       Read Story <ArrowUpRight />
                     </Link>
@@ -289,6 +306,10 @@ function Home() {
   const [a, setA] = useState<Article[]>([]),
     [categories, setCategories] = useState<NewsCategory[]>([]),
     [selectedCategory, setSelectedCategory] = useState<string | null>(null),
+    [storyTab, setStoryTab] = useState<DailyBriefTab>(() =>
+      sessionStorage.getItem(homeScrollPositionKey) !== null &&
+      sessionStorage.getItem(homeStoryTabKey) === "future" ? "future" : "current",
+    ),
     [loading, setLoading] = useState(true);
   useEffect(() => {
     fetch("/api/categories")
@@ -322,6 +343,7 @@ function Home() {
     const saved = sessionStorage.getItem(homeScrollPositionKey);
     if (saved === null) return;
     sessionStorage.removeItem(homeScrollPositionKey);
+    sessionStorage.removeItem(homeStoryTabKey);
     const position = Number(saved);
     if (!Number.isFinite(position)) return;
     let timeout = 0;
@@ -337,9 +359,7 @@ function Home() {
       window.clearTimeout(timeout);
     };
   }, [loading]);
-  const selectedName = categories.find(
-    (category) => category.id === selectedCategory,
-  )?.name;
+  const storyGroups = splitDailyBriefStories(a);
   return (
     <div>
       <Header
@@ -354,21 +374,9 @@ function Home() {
             <h1>Loading stories…</h1>
             <p>Finding the latest published reporting.</p>
           </section>
-        ) : a.length ? (
-          <DailyBrief articles={a} />
         ) : (
-          <section className="categoryState empty">
-            <span></span>
-            <h1>No published stories in {selectedName || "this category"}.</h1>
-            <p>
-              Choose another news category or return to all published stories.
-            </p>
-            {selectedCategory && (
-              <button onClick={() => setSelectedCategory(null)}>
-                Show all stories
-              </button>
-            )}
-          </section>
+          <DailyBrief articles={storyGroups[storyTab]} tab={storyTab}
+            onSelect={setStoryTab} counts={{ current: storyGroups.current.length, future: storyGroups.future.length }} />
         )}
         <NewsletterSignup />
       </main>
