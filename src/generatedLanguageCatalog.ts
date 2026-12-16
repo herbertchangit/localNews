@@ -2294,6 +2294,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     ]
   },
   {
+    "source": "Expand sign-in panel",
+    "pages": [
+      "Login Window"
+    ]
+  },
+  {
     "source": "Experience (years)",
     "pages": [
       "Healthcare Admin"
@@ -3427,6 +3433,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
       "Article Detail"
     ],
     "inlineChinese": "更多新聞照片與影片"
+  },
+  {
+    "source": "Move sign-in panel with arrow keys",
+    "pages": [
+      "Login Window"
+    ]
   },
   {
     "source": "Multiple choice",
@@ -5215,6 +5227,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     "source": "Roles &amp; menu access",
     "pages": [
       "Role Management"
+    ]
+  },
+  {
+    "source": "Roll up sign-in panel",
+    "pages": [
+      "Login Window"
     ]
   },
   {

@@ -60,6 +60,7 @@ import { SelfAvatarTools, AdminAvatarTools } from "./AvatarTools";
 import StoryComposer from "./StoryComposer";
 import StoryManagement from "./StoryManagement";
 import ArticleDetail from "./ArticleDetail";
+import LoginWindow from "./LoginWindow";
 import MyPrivateNews from "./MyPrivateNews";
 import PublicHeader from "./PublicHeader";
 import NewsletterSignup from "./NewsletterSignup";
@@ -1481,6 +1482,7 @@ function Login() {
         <small>LOCAL NEWS · CENTRAL DESK</small>
       </section>
       <section className="loginPanel">
+        <LoginWindow busy={busy}>
         {signingUp ? (
           <SignUpForm
             onCancel={() => {
@@ -1719,6 +1721,7 @@ function Login() {
             </Link>
           </form>
         )}
+        </LoginWindow>
       </section>
     </div>
   );
