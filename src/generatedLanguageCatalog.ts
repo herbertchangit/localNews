@@ -3757,7 +3757,8 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
   {
     "source": "Next",
     "pages": [
-      "Account Management"
+      "Account Management",
+      "List Pagination"
     ]
   },
   {
@@ -4601,7 +4602,8 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
   {
     "source": "Previous",
     "pages": [
-      "Account Management"
+      "Account Management",
+      "List Pagination"
     ]
   },
   {

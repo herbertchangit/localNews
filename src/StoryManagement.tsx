@@ -47,6 +47,8 @@ import {
 } from "./richTextUtils";
 import { openStoryComposer } from "./StoryComposer";
 import { useAuthorities } from "./menuAccess";
+import ListPagination from "./ListPagination";
+import { STORY_PAGE_SIZE, pageCount, paginate } from "./pagination";
 import {
   sortStories,
   type StorySort,
@@ -127,6 +129,7 @@ export default function StoryManagement() {
   const [draggedPhotoId, setDraggedPhotoId] = useState("");
   const [mediaView, setMediaView] = useState<StoryMediaViewMode>("tile");
   const [searchTerm, setSearchTerm] = useState("");
+  const [page, setPage] = useState(1);
   const [statusFilter, setStatusFilter] =
     useState<StoryStatusFilter>("published");
   const [visibilityFilter, setVisibilityFilter] =
@@ -540,12 +543,21 @@ export default function StoryManagement() {
     return sortStories(matchingStories, storySort);
   }, [searchTerm, statusFilter, stories, storySort, visibilityFilter]);
 
-  const toggleStorySort = (key: StorySortKey) =>
+  const totalPages = pageCount(filteredStories.length, STORY_PAGE_SIZE);
+  const currentPage = Math.min(page, totalPages);
+  const pageStories = paginate(filteredStories, currentPage, STORY_PAGE_SIZE);
+  useEffect(() => {
+    if (page > totalPages) setPage(totalPages);
+  }, [page, totalPages]);
+
+  const toggleStorySort = (key: StorySortKey) => {
+    setPage(1);
     setStorySort((current) => ({
       key,
       direction:
         current.key === key && current.direction === "asc" ? "desc" : "asc",
     }));
+  };
   const storySortAria = (key: StorySortKey) => {
     const active = storySort.key === key;
     return active
@@ -635,7 +647,7 @@ export default function StoryManagement() {
               <input
                 type="search"
                 value={searchTerm}
-                onChange={(event) => setSearchTerm(event.target.value)}
+                onChange={(event) => { setSearchTerm(event.target.value); setPage(1); }}
                 placeholder="Title, author, category or Harmony"
               />
             </div>
@@ -654,7 +666,7 @@ export default function StoryManagement() {
                     name="story-status-filter"
                     value={value}
                     checked={statusFilter === value}
-                    onChange={() => setStatusFilter(value)}
+                    onChange={() => { setStatusFilter(value); setPage(1); }}
                   />
                   <span>{label}</span>
                 </label>
@@ -675,7 +687,7 @@ export default function StoryManagement() {
                     name="story-visibility-filter"
                     value={value}
                     checked={visibilityFilter === value}
-                    onChange={() => setVisibilityFilter(value)}
+                    onChange={() => { setVisibilityFilter(value); setPage(1); }}
                   />
                   <span>{label}</span>
                 </label>
@@ -715,7 +727,7 @@ export default function StoryManagement() {
             </div>
           )}
           {!busy &&
-            filteredStories.map((story) => {
+            pageStories.map((story) => {
               const contentUrl = firstHttpUrl(story.content);
               const contentPreviewUrl = contentUrl
                 ? previewImageForUrl(contentUrl)
@@ -888,6 +900,7 @@ export default function StoryManagement() {
                 </div>
               );
             })}
+          {!busy && <ListPagination label="Stories pages" page={currentPage} totalPages={totalPages} onChange={setPage} />}
         </div>
       </section>
       {previewStory && (

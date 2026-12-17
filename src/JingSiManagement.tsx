@@ -18,6 +18,8 @@ import {
   Users,
   X,
 } from "lucide-react";
+import ListPagination from "./ListPagination";
+import { JING_SI_PAGE_SIZE, pageCount, paginate } from "./pagination";
 
 type JingSiMessage = { id: string; content: string; createdAt: string; updatedAt: string };
 type Editor = { id?: string; content: string };
@@ -26,6 +28,7 @@ const session = () => JSON.parse(localStorage.getItem("ln_session") || "null");
 export default function JingSiManagement() {
   const nav = useNavigate();
   const [items, setItems] = useState<JingSiMessage[]>([]);
+  const [page, setPage] = useState(1);
   const [editing, setEditing] = useState<Editor | null>(null);
   const [busy, setBusy] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -59,6 +62,7 @@ export default function JingSiManagement() {
       setItems((current) => editing.id
         ? current.map((item) => item.id === message.id ? message : item)
         : [message, ...current]);
+      if (!editing.id) setPage(1);
       setEditing(null);
       window.dispatchEvent(new CustomEvent("localnews:jingsi-updated"));
       flash(editing.id ? "JingSi message updated / 靜思語已更新" : "JingSi message published / 靜思語已發布");
@@ -76,6 +80,12 @@ export default function JingSiManagement() {
   };
 
   const current = items[0];
+  const totalPages = pageCount(items.length, JING_SI_PAGE_SIZE);
+  const currentPage = Math.min(page, totalPages);
+  const pageItems = paginate(items, currentPage, JING_SI_PAGE_SIZE);
+  useEffect(() => {
+    if (page > totalPages) setPage(totalPages);
+  }, [page, totalPages]);
   const initials = session()?.user?.name?.split(" ").map((part: string) => part[0]).slice(0, 2).join("") || "AD";
   return <div className="dash jingSiManagement"><aside>
     <Link to="/" className="brand light"><span>LN</span><div>LOCAL NEWS<small>NEWSROOM OS</small></div></Link>
@@ -99,8 +109,9 @@ export default function JingSiManagement() {
       {busy ? <p>Loading JingSi message… / 正在載入靜思語…</p> : current ? <><blockquote>{current.content}</blockquote><time><Clock />Onboarded {new Date(current.createdAt).toLocaleString()}</time></> : <p>No JingSi message available.</p>}
     </section>
     <div className="panel jingSiPanel"><div className="jingSiPanelHead"><div><h2>Message history / 靜思語記錄</h2><p>The newest onboarded message is always published to the JingSi strip. / 最新新增的靜思語會自動發布至靜思語橫幅。</p></div><strong>{items.length}</strong></div>
-      <div className="jingSiList">{!busy && items.map((item, index) => <article className={index === 0 ? "isLive" : ""} key={item.id}><span className="jingSiQuote"><Quote /></span><div><div className="jingSiMeta">{index === 0 && <b><Radio />LIVE / 顯示中</b>}<time>{new Date(item.createdAt).toLocaleString()}</time></div><p>{item.content}</p>{item.updatedAt !== item.createdAt && <small>Updated / 更新：{new Date(item.updatedAt).toLocaleString()}</small>}</div><div className="jingSiActions"><button aria-label="Edit JingSi message" title="Edit / 編輯" onClick={() => setEditing({ id: item.id, content: item.content })}><Pencil /></button><button className="danger" aria-label="Delete JingSi message" title="Delete / 刪除" disabled={items.length === 1} onClick={() => remove(item)}><Trash2 /></button></div></article>)}
+      <div className="jingSiList">{!busy && pageItems.map((item) => <article className={item.id === current?.id ? "isLive" : ""} key={item.id}><span className="jingSiQuote"><Quote /></span><div><div className="jingSiMeta">{item.id === current?.id && <b><Radio />LIVE / 顯示中</b>}<time>{new Date(item.createdAt).toLocaleString()}</time></div><p>{item.content}</p>{item.updatedAt !== item.createdAt && <small>Updated / 更新：{new Date(item.updatedAt).toLocaleString()}</small>}</div><div className="jingSiActions"><button aria-label="Edit JingSi message" title="Edit / 編輯" onClick={() => setEditing({ id: item.id, content: item.content })}><Pencil /></button><button className="danger" aria-label="Delete JingSi message" title="Delete / 刪除" disabled={items.length === 1} onClick={() => remove(item)}><Trash2 /></button></div></article>)}
       {busy && <div className="emptyState">Loading messages… / 正在載入靜思語…</div>}</div>
+      {!busy && <ListPagination label="JingSi message pages" page={currentPage} totalPages={totalPages} onChange={setPage} />}
     </div>
   </section>{editing && <div className="modalBackdrop" onMouseDown={() => setEditing(null)}><form className="userModal jingSiModal" onSubmit={save} onMouseDown={(event) => event.stopPropagation()}><div className="modalHead"><div><small>{editing.id ? "EDIT JINGSI / 編輯靜思語" : "NEW JINGSI / 新增靜思語"}</small><h2>{editing.id ? "Edit JingSi Message / 編輯靜思語" : "Publish JingSi Message / 發布靜思語"}</h2></div><button type="button" aria-label="Close" onClick={() => setEditing(null)}><X /></button></div><label>Message / 靜思語<textarea autoFocus required minLength={2} maxLength={500} rows={7} value={editing.content} onChange={(event) => setEditing({ ...editing, content: event.target.value })} placeholder="Enter the daily JingSi message… / 輸入每日靜思語…" /></label><div className="jingSiCharacterCount">{editing.content.length} / 500</div><p>{editing.id ? "The live strip updates immediately when this is the newest message. / 若此為最新靜思語，橫幅會立即更新。" : "This becomes the live JingSi message immediately after saving. / 儲存後將立即成為顯示中的靜思語。"}</p><div className="modalActions"><button type="button" onClick={() => setEditing(null)}>Cancel / 取消</button><button className="new" disabled={saving}>{saving ? "Saving… / 儲存中…" : editing.id ? "Save Changes / 儲存變更" : "Publish Message / 發布靜思語"}</button></div></form></div>}</div>;
 }
