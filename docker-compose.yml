@@ -19,6 +19,9 @@ services:
       DATABASE_URL: postgresql://news:news@db:5432/newsroom
       JWT_SECRET: ${JWT_SECRET:-local-development-secret-change-in-production}
       PORT: 4000
+      RECYCLING_OCR_ENABLED: ${RECYCLING_OCR_ENABLED:-false}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      RECYCLING_OCR_MODEL: ${RECYCLING_OCR_MODEL:-gpt-5-mini}
     depends_on:
       db:
         condition: service_healthy

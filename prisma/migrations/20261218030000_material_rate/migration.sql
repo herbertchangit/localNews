@@ -1,0 +1,1 @@
+ALTER TABLE "RecyclingMaterial" ADD COLUMN "rate" DECIMAL(7,2) NOT NULL DEFAULT 0;

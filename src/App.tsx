@@ -53,6 +53,8 @@ import JingSiManagement from "./JingSiManagement";
 import LanguageMappingManagement from "./LanguageMappingManagement";
 import AreaManagement from "./AreaManagement";
 import GroupingManagement from "./GroupingManagement";
+import RecycleCenters from "./RecycleCenters";
+import Materials from "./Materials";
 import ReaderSettings from "./ReaderSettings";
 import MyPhotos from "./MyPhotos";
 import { useTaggedPhotos } from "./useTaggedPhotos";
@@ -92,6 +94,7 @@ import { useActiveAppointmentCount } from "./useActiveAppointmentCount";
 import RoleManagement from "./RoleManagement";
 import { useMenuAccess } from "./menuAccess";
 import ParkingPassManagement, { PublicParkingPass } from "./ParkingPassManagement";
+import RecyclingManagement from "./RecyclingManagement";
 import { LanguageDropdown } from "./I18n";
 import "./homepage-categories.css";
 import { firstHttpUrl, firstPhotoUrl, previewImageForUrl } from "./richTextUtils";
@@ -635,6 +638,8 @@ function SessionSidebarMenu({ current }: { current: Session }) {
     "/newsroom/org-chart",
     "/newsroom/areas",
     "/newsroom/grouping",
+    "/newsroom/recycle-centers",
+    "/newsroom/materials",
     "/newsroom/categories",
     "/newsroom/jingsi",
     "/newsroom/languages",
@@ -763,6 +768,9 @@ function SessionSidebarMenu({ current }: { current: Session }) {
           Parking Pass
         </button>
       )}
+      {visible("recycling") && (
+        <Link className={`sessionCommonSidebarButton${where.pathname === "/newsroom/recycling" ? " active" : ""}`} to="/newsroom/recycling"><ClipboardList />Recycling / 環保回收</Link>
+      )}
       {visible("talk_with_doc") && (
         <button
           className={
@@ -862,6 +870,16 @@ function SessionSidebarMenu({ current }: { current: Session }) {
           Areas
         </button>
       )}
+      {visible("settings_materials") && (
+        <button className="sessionCommonSidebarButton adminUnifiedSubnav" onClick={() => go("/newsroom/materials")}>
+          <ClipboardList />Material
+        </button>
+      )}
+      {visible("settings_recycle_centers") && (
+        <button className="sessionCommonSidebarButton adminUnifiedSubnav" onClick={() => go("/newsroom/recycle-centers")}>
+          <MapPinned />Recycle Center
+        </button>
+      )}
       {visible("settings_grouping") && (
         <button
           className="sessionCommonSidebarButton adminUnifiedSubnav"
@@ -959,6 +977,8 @@ function AdminSidebarMenu({ current }: { current: Session }) {
     "/newsroom/org-chart",
     "/newsroom/areas",
     "/newsroom/grouping",
+    "/newsroom/recycle-centers",
+    "/newsroom/materials",
     "/newsroom/categories",
     "/newsroom/jingsi",
     "/newsroom/languages",
@@ -1043,6 +1063,7 @@ function AdminSidebarMenu({ current }: { current: Session }) {
           )}
         </>
       )}
+      {visible("recycling") && <Link className={active("/newsroom/recycling")} to="/newsroom/recycling"><ClipboardList />Recycling / 環保回收</Link>}
       {(visible("health_events") ||
         visible("appointments") ||
         visible("doctors")) && (
@@ -1134,6 +1155,16 @@ function AdminSidebarMenu({ current }: { current: Session }) {
             >
               <MapPinned />
               Areas
+            </Link>
+          )}
+          {visible("settings_materials") && (
+            <Link className={active("/newsroom/materials") + " adminUnifiedSubnav"} to="/newsroom/materials">
+              <ClipboardList />Material
+            </Link>
+          )}
+          {visible("settings_recycle_centers") && (
+            <Link className={active("/newsroom/recycle-centers") + " adminUnifiedSubnav"} to="/newsroom/recycle-centers">
+              <MapPinned />Recycle Center
             </Link>
           )}
           {visible("settings_grouping") && (
@@ -2356,6 +2387,7 @@ function NewsroomByRole() {
   if (visible("talk_with_doc")) return <Navigate to="/newsroom/health-services" replace />;
   if (visible("appointments")) return <Navigate to="/newsroom/appointments" replace />;
   if (visible("parking_passes")) return <Navigate to="/newsroom/parking-passes" replace />;
+  if (visible("recycling")) return <Navigate to="/newsroom/recycling" replace />;
   if (visible("settings")) return <Navigate to="/newsroom/settings" replace />;
   return <Navigate to="/login" replace />;
 }
@@ -2441,6 +2473,7 @@ export default function App() {
             </RequireAuth>
           }
         />
+        <Route path="/newsroom/recycling" element={<RequireAuth><RequireMenu id="recycling"><RecyclingManagement /></RequireMenu></RequireAuth>} />
         <Route
           path="/newsroom/health-services"
           element={
@@ -2525,6 +2558,8 @@ export default function App() {
             </RequireAuth>
           }
         />
+        <Route path="/newsroom/materials" element={<RequireAuth><RequireMenu id="settings_materials"><Materials /></RequireMenu></RequireAuth>} />
+        <Route path="/newsroom/recycle-centers" element={<RequireAuth><RequireMenu id="settings_recycle_centers"><RecycleCenters /></RequireMenu></RequireAuth>} />
         <Route
           path="/newsroom/grouping"
           element={

@@ -1,0 +1,21 @@
+.recyclingEditor .recyclingLine {
+  padding-inline: 10px;
+  background: #fff;
+}
+.recyclingEditor .recyclingLine:nth-child(even of .recyclingLine) {
+  background: #eaf4ee;
+}
+
+.recyclingPage .recyclingRecord:focus {
+  background: #fff6d8;
+  outline: 2px solid #a47315;
+  outline-offset: -2px;
+}
+
+.recyclingPage .recyclingEditor .recyclingLine button.missingMaterial {
+  margin-top: 6px;
+  background: #b42318;
+  border-color: #b42318;
+  color: white;
+  font-weight: 700;
+}

@@ -10,6 +10,7 @@ export const MENU_DEFINITIONS = [
   { id: "people", label: "People", group: "Main menu" },
   { id: "registrations", label: "Registration", group: "Main menu" },
   { id: "parking_passes", label: "Parking Pass", group: "Main menu" },
+  { id: "recycling", label: "Recycling", group: "Main menu" },
   { id: "talk_with_doc", label: "Talk With Doc", group: "Talk With Doc" },
   { id: "health_events", label: "Events", group: "Talk With Doc" },
   { id: "appointments", label: "Appointments", group: "Talk With Doc" },
@@ -20,6 +21,8 @@ export const MENU_DEFINITIONS = [
   { id: "settings_org_chart", label: "Organization Chart", group: "Settings submenus" },
   { id: "settings_areas", label: "Areas", group: "Settings submenus" },
   { id: "settings_grouping", label: "Grouping", group: "Settings submenus" },
+  { id: "settings_recycle_centers", label: "Recycle Center", group: "Settings submenus" },
+  { id: "settings_materials", label: "Material", group: "Settings submenus" },
   { id: "settings_categories", label: "News Categories", group: "Settings submenus" },
   { id: "settings_jingsi", label: "JingSi", group: "Settings submenus" },
   { id: "settings_languages", label: "Language Mapping", group: "Settings submenus" },
@@ -221,6 +224,7 @@ export const routeMenu = (path: string, method = "GET") => {
   if (/^\/api\/registrations\/mine(?:\/|$)/.test(path)) return "appointments";
   if (/^\/api\/registrations/.test(path)) return "registrations";
   if (/^\/api\/admin\/parking-passes/.test(path)) return "parking_passes";
+  if (/^\/api\/admin\/recycling(?:\/|$)/.test(path)) return "recycling";
   if (/^\/api\/admin\/health\/events/.test(path)) return "health_events";
   if (/^\/api\/(?:admin|doctor)\/health\/appointments|^\/api\/health-events\/appointments/.test(path)) return "appointments";
   if (/^\/api\/admin\/health\/doctors|^\/api\/doctor\/health/.test(path)) return "doctors";
@@ -228,6 +232,8 @@ export const routeMenu = (path: string, method = "GET") => {
   if (/^\/api\/admin\/(?:org-chart|org-structure|harmony-groups|mutual-love-groups|cooperation-units)/.test(path)) return "settings_org_chart";
   if (/^\/api\/admin\/areas/.test(path)) return "settings_areas";
   if (/^\/api\/admin\/groupings/.test(path)) return "settings_grouping";
+  if (/^\/api\/admin\/materials(?:\/|$)/.test(path)) return "settings_materials";
+  if (/^\/api\/admin\/recycle-centers(?:\/|$)/.test(path)) return "settings_recycle_centers";
   if (/^\/api\/admin\/categories/.test(path)) return "settings_categories";
   if (/^\/api\/admin\/jingsi/.test(path)) return "settings_jingsi";
   if (/^\/api\/admin\/languages/.test(path)) return "settings_languages";
@@ -236,6 +242,7 @@ export const routeMenu = (path: string, method = "GET") => {
 };
 const routeAction = (req: Request) => {
   const path = req.path.toLowerCase();
+  if (path === "/api/admin/recycling/recognize" && req.method === "POST") return "new";
   if (path.includes("reset-password")) return "reset_password";
   if (path.includes("unpublish")) return "unpublish";
   if (path.includes("republish") || (path.includes("/status") && req.body?.status === "PUBLISHED")) return "publish";

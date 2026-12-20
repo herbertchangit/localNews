@@ -2,6 +2,7 @@ import { FormEvent, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Clock, Eye, MessageCircle, Play, Send, X } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import PublicHeader from "./PublicHeader";
+import { CommentPhoto, preparePhoto } from "./CommentPhoto";
 import RichText from "./RichText";
 import "./story-media.css";
 import "./story-preview.css";
@@ -31,7 +32,7 @@ type Article = {
   category: { name: string };
 };
 type ResponseCategory = "UNDERSTANDING" | "TOLERANCE" | "GRATITUDE" | "CONTENTMENT";
-type StoryComment = { id: string; body: string; createdAt: string; user: { id: string; name: string; avatarUrl?: string | null } };
+type StoryComment = { id: string; body: string; photo?: { commentId: string } | null; createdAt: string; user: { id: string; name: string; avatarUrl?: string | null } };
 type ResponseUser = { id: string; name: string };
 type ResponseState = { responses: Record<ResponseCategory, number>; responders: Record<ResponseCategory, ResponseUser[]>; viewerResponse: ResponseCategory | null };
 
@@ -117,6 +118,16 @@ export default function ArticleDetail({ preview = false }: { preview?: boolean }
   const [taggingPhotoId, setTaggingPhotoId] = useState("");
   const [commentBusy, setCommentBusy] = useState(false);
   const [commentBody, setCommentBody] = useState("");
+  const [attachment, setAttachment] = useState<string>();
+  const [preparing, setPreparing] = useState(false);
+  const picker = useRef<HTMLInputElement>(null);
+  const photoVersion = useRef(0);
+  useEffect(() => {
+    photoVersion.current++;
+    setAttachment(undefined);
+    setPreparing(false);
+    setCommentBody("");
+  }, [slug, id]);
   const [notice, setNotice] = useState("");
   const [openResponders, setOpenResponders] = useState("");
   const [mediaViewer, setMediaViewer] = useState<MediaViewer | null>(null);
@@ -213,15 +224,16 @@ export default function ArticleDetail({ preview = false }: { preview?: boolean }
 
   const postComment = async (event: FormEvent) => {
     event.preventDefault();
-    if (!article || !session || commentBusy || commentBody.trim().length < 2) return;
+    if (!article || !session || commentBusy || preparing || commentBody.trim().length < 2) return;
     setCommentBusy(true);
     setNotice("");
     try {
-      const response = await fetch(`/api/articles/${article.id}/comments`, { method: "POST", headers: { "Content-Type": "application/json", ...authHeaders }, body: JSON.stringify({ body: commentBody }) });
+      const response = await fetch(`/api/articles/${article.id}/comments`, { method: "POST", headers: { "Content-Type": "application/json", ...authHeaders }, body: JSON.stringify({ body: commentBody, photo: attachment }) });
       const data = await response.json();
       requireAuthenticatedResponse(response, data, "Could not post comment");
       setDiscussion((current) => ({ ...current, comments: [data, ...current.comments] }));
       setCommentBody("");
+      setAttachment(undefined);
       setNotice("Comment posted");
     } catch (caught: any) { setNotice(caught.message); }
     finally { setCommentBusy(false); }
@@ -288,9 +300,34 @@ export default function ArticleDetail({ preview = false }: { preview?: boolean }
         <div className="responseOptions">{responseOptions.map((option) => { const key = `story-${option.value}`, users = discussion.responders?.[option.value] || [], tooltipId = `${key}-responders`; return <button type="button" key={option.value} className={`${discussion.viewerResponse === option.value ? "selected " : ""}${openResponders === key ? "showResponders" : ""}`} aria-label={`${option.english} / ${option.chinese}: ${discussion.responses[option.value]} responses${users.length ? `. Responded by ${users.map((user) => user.name).join(", ")}` : ". No responders yet"}`} aria-describedby={tooltipId} aria-expanded={openResponders === key} aria-pressed={discussion.viewerResponse === option.value} disabled={!session || responseBusy || discussionLoading} onClick={() => { setOpenResponders((current) => current === key ? "" : key); saveResponse(option.value); }}><span className="responseGlyph" aria-hidden="true">{option.chinese}</span><em aria-hidden="true">{discussion.responses[option.value]}</em><ResponseNames id={tooltipId} option={option} users={users} /></button>; })}</div>
         {session ? <p className="responseHint">Choose one response. You can change it at any time.</p> : <div className="discussionSignIn"><Link to="/login" state={{ from: `/stories/${slug}` }}>Sign in to respond or comment</Link></div>}
       </div>
-      {session && <form className="commentForm" onSubmit={postComment}><label htmlFor="story-comment">Share a comment</label><textarea id="story-comment" value={commentBody} onChange={(event) => setCommentBody(event.target.value)} placeholder="Write your comment…" maxLength={1000} rows={4} /><div><small>{commentBody.length} / 1000</small><button disabled={commentBusy || commentBody.trim().length < 2}>{commentBusy ? "Posting…" : <><Send />Post comment</>}</button></div></form>}
+      {session && <form className="commentForm" onSubmit={postComment}>
+        <label htmlFor="story-comment">Share a comment</label>
+        <textarea id="story-comment" disabled={commentBusy} value={commentBody} onChange={event => setCommentBody(event.target.value)} placeholder="Write your comment…" maxLength={1000} rows={4} />
+        <input ref={picker} hidden type="file" accept="image/jpeg,image/png,image/webp" onChange={async event => {
+          const file = event.target.files?.[0];
+          event.target.value = "";
+          if (!file) return;
+          const version = ++photoVersion.current;
+          setPreparing(true);
+          setNotice("");
+          try {
+            const photo = await preparePhoto(file);
+            if (version === photoVersion.current) setAttachment(photo);
+          } catch (error) {
+            if (version === photoVersion.current) setNotice((error as Error).message);
+          } finally { if (version === photoVersion.current) setPreparing(false); }
+        }} />
+        {attachment && <img className="readerPreview" src={attachment} alt="Comment photo preview" />}
+        <div className="photoTools">
+          <button type="button" disabled={preparing || commentBusy} onClick={() => picker.current?.click()}>
+            {preparing ? "Preparing photo…" : attachment ? "Replace photo" : "Add photo"}
+          </button>
+          {attachment && <button type="button" disabled={preparing || commentBusy} onClick={() => setAttachment(undefined)}>Remove photo</button>}
+        </div>
+        <div><small>{commentBody.length} / 1000</small><button disabled={preparing || commentBusy || commentBody.trim().length < 2}>{commentBusy ? "Posting…" : <><Send />Post comment</>}</button></div>
+      </form>}
       {notice && <div className="discussionNotice" role="status">{notice}</div>}
-      <div className="commentList"><div><h3><MessageCircle />Comments</h3><span>{discussion.comments.length}</span></div>{discussionLoading ? <p className="commentsEmpty">Loading comments…</p> : discussion.comments.length ? discussion.comments.map((comment) => <article key={comment.id}><div className="commentAvatar">{comment.user.avatarUrl ? <img src={comment.user.avatarUrl} alt="" /> : comment.user.name.slice(0, 2).toUpperCase()}</div><div><header><b>{comment.user.name}</b><time>{new Date(comment.createdAt).toLocaleString()}</time></header><p>{comment.body}</p></div></article>) : <p className="commentsEmpty">No comments yet. Start the conversation.</p>}</div>
+      <div className="commentList"><div><h3><MessageCircle />Comments</h3><span>{discussion.comments.length}</span></div>{discussionLoading ? <p className="commentsEmpty">Loading comments…</p> : discussion.comments.length ? discussion.comments.map((comment) => <article key={comment.id}><div className="commentAvatar">{comment.user.avatarUrl ? <img src={comment.user.avatarUrl} alt="" /> : comment.user.name.slice(0, 2).toUpperCase()}</div><div><header><b>{comment.user.name}</b><time>{new Date(comment.createdAt).toLocaleString()}</time></header><p>{comment.body}</p>{comment.photo && <CommentPhoto articleId={article.id} commentId={comment.id} token={session?.token} />}</div></article>) : <p className="commentsEmpty">No comments yet. Start the conversation.</p>}</div>
     </section>}
   </main>{mediaViewer && <div className="storyLightbox" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && setMediaViewer(null)}><section role="dialog" aria-modal="true" aria-label="Story media viewer"><header><div><b>{article.title}</b>{mediaViewer.kind === "gallery" && <span>{mediaViewer.index + 1} / {mediaViewer.items.length}</span>}</div><button type="button" onClick={() => setMediaViewer(null)} aria-label="Close media viewer"><X /></button></header><div className="storyLightboxStage" onTouchStart={(event) => { touchStartX.current = event.touches[0]?.clientX ?? null; }} onTouchEnd={(event) => { const endX = event.changedTouches[0]?.clientX; if (touchStartX.current !== null && endX !== undefined && Math.abs(endX - touchStartX.current) > 50) moveViewer(endX > touchStartX.current ? -1 : 1); touchStartX.current = null; }}>{mediaViewer.kind !== "gallery" ? <iframe src={mediaViewer.url} title={article.title} allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowFullScreen /> : isVideoUrl(mediaViewer.items[mediaViewer.index].url) ? <video key={mediaViewer.items[mediaViewer.index].url} src={mediaViewer.items[mediaViewer.index].url} controls autoPlay playsInline /> : <img src={mediaViewer.items[mediaViewer.index].url} alt={mediaViewer.items[mediaViewer.index].caption || article.title} />}{mediaViewer.kind === "gallery" && mediaViewer.items.length > 1 && <><button type="button" className="storyLightboxPrevious" onClick={() => moveViewer(-1)} aria-label="Previous photo or video"><ArrowLeft /></button><button type="button" className="storyLightboxNext" onClick={() => moveViewer(1)} aria-label="Next photo or video"><ArrowRight /></button></>}</div>{mediaViewer.kind === "gallery" && mediaViewer.items[mediaViewer.index].caption && <p>{mediaViewer.items[mediaViewer.index].caption}</p>}{session && !preview && mediaViewer.kind === "gallery" && mediaViewer.items[mediaViewer.index].id !== "cover" && !isVideoUrl(mediaViewer.items[mediaViewer.index].url) && <button className="tagMeButton" type="button" disabled={taggedPhotoIds.has(mediaViewer.items[mediaViewer.index].id) || !!taggingPhotoId} onClick={() => tagMe(mediaViewer.items[mediaViewer.index].id)}>{taggedPhotoIds.has(mediaViewer.items[mediaViewer.index].id) ? "Tagged Me / 已標記我" : taggingPhotoId === mediaViewer.items[mediaViewer.index].id ? "Tagging… / 標記中…" : "Tag This Photo as Me / 標記此照片為我"}</button>}</section></div>}{!preview && <footer><div className="brand light"><span>LN</span><div>LOCAL NEWS<small>INDEPENDENT. ESSENTIAL.</small></div></div><p>Reporting with context, accountability and care.</p><small>© 2026 Local News. All rights reserved.</small></footer>}</div>;
 }

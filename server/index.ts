@@ -34,6 +34,10 @@ import { registeredNameMatches } from "./passwordRecovery.js";
 import { createRegistrationRouter } from "./registration.js";
 import { createReaderProfileRouter } from "./readerProfile.js";
 import { createAreaRouter } from "./areas.js";
+import { createRecyclingRouter } from "./recycling.js";
+import { createCenterRouter } from "./recycleCenters.js";
+import { createMaterialRouter } from "./materials.js";
+import { commentInput } from "./commentInput.js";
 import {
   createParkingPassRouter,
   createPublicParkingPassRouter,
@@ -1809,6 +1813,7 @@ const photoResponseStates = async (photoIds: string[], userId?: string) => {
   );
 };
 const publicCommentSelect = {
+  photo: { select: { commentId: true } },
   id: true,
   body: true,
   createdAt: true,
@@ -1923,10 +1928,22 @@ app.post(
     r.json(state[photo.id]);
   },
 );
+app.get("/api/articles/:id/comments/:commentId/photo", optionalAuth, async (q: Req, r) => {
+  r.set("Cache-Control", "private, no-store");
+  const photo = await db.commentPhoto.findFirst({
+    where: {
+      commentId: q.params.commentId,
+      comment: { approved: true, article: {
+        id: q.params.id, status: ArticleStatus.PUBLISHED, ...(await publishedVisibility(q)),
+      } },
+    },
+    select: { image: true },
+  });
+  if (!photo) return r.sendStatus(404);
+  r.type("image/jpeg").send(Buffer.from(photo.image));
+});
 app.post("/api/articles/:id/comments", auth(), async (q: Req, r) => {
-  const { body } = z
-      .object({ body: z.string().trim().min(2).max(1000) })
-      .parse(q.body),
+  const { body, photo } = commentInput.parse(q.body),
     article = await db.article.findFirst({
       where: {
         id: q.params.id,
@@ -1937,7 +1954,8 @@ app.post("/api/articles/:id/comments", auth(), async (q: Req, r) => {
     });
   if (!article) return r.status(404).json({ error: "Story not found" });
   const comment = await db.comment.create({
-    data: { body, approved: true, userId: q.user!.id, articleId: article.id },
+    data: { body, approved: true, userId: q.user!.id, articleId: article.id,
+      photo: photo ? { create: { image: photo } } : undefined },
     select: publicCommentSelect,
   });
   await db.auditLog.create({
@@ -3634,6 +3652,9 @@ app.use(
   "/api/admin/parking-passes",
   createParkingPassRouter(db, auth([Role.ADMIN])),
 );
+app.use("/api/admin/recycling", createRecyclingRouter(db, auth([Role.ADMIN])));
+app.use("/api/admin/recycle-centers", auth([Role.ADMIN]), createCenterRouter(db));
+app.use("/api/admin/materials", auth([Role.ADMIN]), createMaterialRouter(db));
 app.use("/api/me/reader-account", createReaderProfileRouter(db, secret));
 app.get("/api/public/areas", async (_q, r) =>
   r.json(

@@ -137,7 +137,7 @@ const authHeaders = () => ({
   Authorization: `Bearer ${token()}`,
 });
 export function AudienceSidebar({ active }: {
-  active: "overview" | "people" | "health" | "appointments" | "settings" | "photos" | "private-news";
+  active: "overview" | "people" | "health" | "appointments" | "settings" | "photos" | "private-news" | "recycling";
 }) {
   const u = session()?.user;
   const isDoctor = u?.role === "DOCTOR";

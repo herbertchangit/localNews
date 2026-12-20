@@ -41,6 +41,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     ]
   },
   {
+    "source": "/kg",
+    "pages": [
+      "Materials"
+    ]
+  },
+  {
     "source": "© 2026 Local News. All rights reserved.",
     "pages": [
       "App",
@@ -250,6 +256,13 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     ]
   },
   {
+    "source": "Add Material",
+    "pages": [
+      "Materials",
+      "Recycling Management"
+    ]
+  },
+  {
     "source": "Add media",
     "pages": [
       "Story Composer",
@@ -265,6 +278,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     "inlineChinese": "新增靜思語"
   },
   {
+    "source": "Add names in Settings → Material.",
+    "pages": [
+      "Recycling Management"
+    ]
+  },
+  {
     "source": "Add new",
     "pages": [
       "Healthcare Admin"
@@ -274,6 +293,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     "source": "Add organization chart row",
     "pages": [
       "Org Chart Maintenance"
+    ]
+  },
+  {
+    "source": "Add photo",
+    "pages": [
+      "Article Detail"
     ]
   },
   {
@@ -297,7 +322,8 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
   {
     "source": "Add row",
     "pages": [
-      "Org Chart Maintenance"
+      "Org Chart Maintenance",
+      "Recycling Management"
     ]
   },
   {
@@ -450,6 +476,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     ]
   },
   {
+    "source": "All centers",
+    "pages": [
+      "Recycling Management"
+    ]
+  },
+  {
     "source": "All Cooperation",
     "pages": [
       "Account Management"
@@ -465,6 +497,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     "source": "All interface wording and sentences from every page, consolidated in one catalogue.",
     "pages": [
       "Language Mapping Management"
+    ]
+  },
+  {
+    "source": "All materials",
+    "pages": [
+      "Recycling Management"
     ]
   },
   {
@@ -512,6 +550,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
       "Photo Tags"
     ],
     "inlineChinese": "已標記"
+  },
+  {
+    "source": "Amount",
+    "pages": [
+      "Recycling Management"
+    ]
   },
   {
     "source": "An administrator must assign you to a health event before you can create appointment slots.",
@@ -782,6 +826,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     ]
   },
   {
+    "source": "Automatic recognition is unavailable. Enter materials manually or ask the administrator to enable OpenAI Vision and configure the API key.",
+    "pages": [
+      "Recycling Management"
+    ]
+  },
+  {
     "source": "Automatically assigned from the story creator",
     "pages": [
       "Story Composer"
@@ -832,6 +882,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
       "Article Detail"
     ],
     "inlineChinese": "返回新聞管理"
+  },
+  {
+    "source": "Bar chart",
+    "pages": [
+      "Recycling Management"
+    ]
   },
   {
     "source": "Biography",
@@ -895,10 +951,13 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
       "Healthcare Admin",
       "Jing Si Management",
       "Language Mapping Management",
+      "Materials",
       "News Category Management",
       "Org Chart Maintenance",
       "Org Structure Normalized",
       "Parking Pass Management",
+      "Recycle Centers",
+      "Recycling Management",
       "Registration Management",
       "Role Management",
       "Story Composer",
@@ -920,6 +979,18 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
       "Story Management"
     ],
     "inlineChinese": "圖片說明"
+  },
+  {
+    "source": "Capture ledger image",
+    "pages": [
+      "Recycling Management"
+    ]
+  },
+  {
+    "source": "Capture or upload a ledger image.",
+    "pages": [
+      "Recycling Management"
+    ]
   },
   {
     "source": "Car plate number",
@@ -991,6 +1062,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     ]
   },
   {
+    "source": "Chart type",
+    "pages": [
+      "Recycling Management"
+    ]
+  },
+  {
     "source": "Checkboxes",
     "pages": [
       "Registration Management"
@@ -1000,6 +1077,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     "source": "Checkboxes with Quantity",
     "pages": [
       "Registration Management"
+    ]
+  },
+  {
+    "source": "Checking automatic recognition…",
+    "pages": [
+      "Recycling Management"
     ]
   },
   {
@@ -1018,6 +1101,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     "source": "Choose a doctor first",
     "pages": [
       "Health Event Board"
+    ]
+  },
+  {
+    "source": "Choose a JPEG, PNG or WebP image up to 5 MB.",
+    "pages": [
+      "Recycling Management"
     ]
   },
   {
@@ -1090,6 +1179,7 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
       "Jing Si Management",
       "News Category Management",
       "Parking Pass Management",
+      "Recycling Management",
       "Role Management"
     ]
   },
@@ -1138,6 +1228,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     ]
   },
   {
+    "source": "Comment photo preview",
+    "pages": [
+      "Article Detail"
+    ]
+  },
+  {
     "source": "Comment posted",
     "pages": [
       "Article Detail"
@@ -1147,6 +1243,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     "source": "Comments",
     "pages": [
       "Article Detail"
+    ]
+  },
+  {
+    "source": "Complete every material value and ensure the deduction does not exceed gross weight.",
+    "pages": [
+      "Recycling Management"
     ]
   },
   {
@@ -1250,9 +1352,21 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     ]
   },
   {
+    "source": "Could not load materials.",
+    "pages": [
+      "Recycling Management"
+    ]
+  },
+  {
     "source": "Could not load the user directory",
     "pages": [
       "App"
+    ]
+  },
+  {
+    "source": "Could not read image",
+    "pages": [
+      "Recycling Management"
     ]
   },
   {
@@ -1506,6 +1620,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     ]
   },
   {
+    "source": "Daily",
+    "pages": [
+      "Recycling Management"
+    ]
+  },
+  {
     "source": "Daily Brief",
     "pages": [
       "Audience"
@@ -1521,6 +1641,7 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     "source": "Date",
     "pages": [
       "Healthcare Admin",
+      "Recycling Management",
       "Registration Management"
     ]
   },
@@ -1537,6 +1658,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     ]
   },
   {
+    "source": "Deduction (kg)",
+    "pages": [
+      "Recycling Management"
+    ]
+  },
+  {
     "source": "Default",
     "pages": [
       "Role Management"
@@ -1548,6 +1675,9 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
       "Audience",
       "Grouping Management",
       "Jing Si Management",
+      "Materials",
+      "Recycle Centers",
+      "Recycling Management",
       "Story Management",
       "User Management Full"
     ],
@@ -1622,6 +1752,24 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
       "Jing Si Management"
     ],
     "inlineChinese": "刪除此靜思語？"
+  },
+  {
+    "source": "Delete this material? Saved records will keep their original names.",
+    "pages": [
+      "Materials"
+    ]
+  },
+  {
+    "source": "Delete this recycle center? Saved records will retain the station name.",
+    "pages": [
+      "Recycle Centers"
+    ]
+  },
+  {
+    "source": "Delete this recycling record?",
+    "pages": [
+      "Recycling Management"
+    ]
   },
   {
     "source": "Delete user",
@@ -1920,7 +2068,10 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
       "Grouping Management",
       "Healthcare Admin",
       "Jing Si Management",
+      "Materials",
       "Org Structure Normalized",
+      "Recycle Centers",
+      "Recycling Management",
       "Story Management"
     ],
     "inlineChinese": "編輯"
@@ -2060,6 +2211,18 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     "source": "EDIT PARKING PASS",
     "pages": [
       "Parking Pass Management"
+    ]
+  },
+  {
+    "source": "Edit recycle center",
+    "pages": [
+      "Recycle Centers"
+    ]
+  },
+  {
+    "source": "Edit recycling record",
+    "pages": [
+      "Recycling Management"
     ]
   },
   {
@@ -2529,6 +2692,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     ]
   },
   {
+    "source": "Gross weight (kg)",
+    "pages": [
+      "Recycling Management"
+    ]
+  },
+  {
     "source": "Group",
     "pages": [
       "Story Composer",
@@ -2589,6 +2758,7 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
       "Org Chart Maintenance",
       "Org Structure Normalized",
       "Reader Settings",
+      "Recycle Centers",
       "Role Management",
       "Story Composer",
       "Story Management"
@@ -2630,6 +2800,7 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     "source": "Harmony:",
     "pages": [
       "Grouping Management",
+      "Recycle Centers",
       "Role Management"
     ]
   },
@@ -2867,6 +3038,24 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     "pages": [
       "Audience",
       "Reader Settings"
+    ]
+  },
+  {
+    "source": "kg",
+    "pages": [
+      "Recycling Management"
+    ]
+  },
+  {
+    "source": "kg ·",
+    "pages": [
+      "Recycling Management"
+    ]
+  },
+  {
+    "source": "kg (",
+    "pages": [
+      "Recycling Management"
     ]
   },
   {
@@ -3120,6 +3309,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     ]
   },
   {
+    "source": "Loading materials…",
+    "pages": [
+      "Recycling Management"
+    ]
+  },
+  {
     "source": "Loading messages…",
     "pages": [
       "Jing Si Management"
@@ -3152,6 +3347,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     ]
   },
   {
+    "source": "Loading records…",
+    "pages": [
+      "Recycling Management"
+    ]
+  },
+  {
     "source": "Loading registration form…",
     "pages": [
       "Public Registration"
@@ -3162,6 +3363,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     "source": "Loading registration forms…",
     "pages": [
       "Registration Management"
+    ]
+  },
+  {
+    "source": "Loading report…",
+    "pages": [
+      "Recycling Management"
     ]
   },
   {
@@ -3179,6 +3386,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
       "Story Management"
     ],
     "inlineChinese": "正在載入新聞…"
+  },
+  {
+    "source": "Loading…",
+    "pages": [
+      "Recycling Management"
+    ]
   },
   {
     "source": "LOCAL NEWS",
@@ -3333,6 +3546,38 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     ]
   },
   {
+    "source": "Material",
+    "pages": [
+      "App",
+      "Materials",
+      "Recycling Management"
+    ]
+  },
+  {
+    "source": "Material added.",
+    "pages": [
+      "Recycling Management"
+    ]
+  },
+  {
+    "source": "Material by recycle center",
+    "pages": [
+      "Recycling Management"
+    ]
+  },
+  {
+    "source": "Material rows captured. Review every value against the ledger before saving.",
+    "pages": [
+      "Recycling Management"
+    ]
+  },
+  {
+    "source": "Materials (",
+    "pages": [
+      "Recycling Management"
+    ]
+  },
+  {
     "source": "Meal",
     "pages": [
       "Audience"
@@ -3420,6 +3665,18 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
       "Registration Management"
     ],
     "inlineChinese": "手机号码:"
+  },
+  {
+    "source": "Month",
+    "pages": [
+      "Recycling Management"
+    ]
+  },
+  {
+    "source": "Monthly",
+    "pages": [
+      "Recycling Management"
+    ]
   },
   {
     "source": "more",
@@ -3517,7 +3774,9 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
   {
     "source": "Name",
     "pages": [
+      "Materials",
       "Org Structure Normalized",
+      "Recycle Centers",
       "Registration Management"
     ],
     "inlineChinese": "姓名:"
@@ -3532,6 +3791,18 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     "source": "Needs translation",
     "pages": [
       "Language Mapping Management"
+    ]
+  },
+  {
+    "source": "Net weight (kg)",
+    "pages": [
+      "Recycling Management"
+    ]
+  },
+  {
+    "source": "Net weight:",
+    "pages": [
+      "Recycling Management"
     ]
   },
   {
@@ -3565,6 +3836,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
       "News Category Management"
     ],
     "inlineChinese": "新增類別"
+  },
+  {
+    "source": "New center",
+    "pages": [
+      "Recycle Centers"
+    ]
   },
   {
     "source": "NEW DEPARTMENT",
@@ -3639,6 +3916,24 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     "source": "NEW READER ACCOUNT",
     "pages": [
       "Sign Up Form"
+    ]
+  },
+  {
+    "source": "New record",
+    "pages": [
+      "Recycling Management"
+    ]
+  },
+  {
+    "source": "New recycle center",
+    "pages": [
+      "Recycle Centers"
+    ]
+  },
+  {
+    "source": "New recycling record",
+    "pages": [
+      "Recycling Management"
     ]
   },
   {
@@ -3885,6 +4180,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     ]
   },
   {
+    "source": "No Harmony available. Check your account assignment.",
+    "pages": [
+      "Recycle Centers"
+    ]
+  },
+  {
     "source": "No JingSi message available.",
     "pages": [
       "Jing Si Management"
@@ -3902,6 +4203,30 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     "source": "No matching people found.",
     "pages": [
       "Cooperation People"
+    ]
+  },
+  {
+    "source": "No material rows recognized. Try a clearer image or enter values manually.",
+    "pages": [
+      "Recycling Management"
+    ]
+  },
+  {
+    "source": "No materials available",
+    "pages": [
+      "Recycling Management"
+    ]
+  },
+  {
+    "source": "No materials yet.",
+    "pages": [
+      "Materials"
+    ]
+  },
+  {
+    "source": "No net weight to plot.",
+    "pages": [
+      "Recycling Management"
     ]
   },
   {
@@ -3942,6 +4267,30 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
       "Registration Management"
     ],
     "inlineChinese": "暂无预登记。"
+  },
+  {
+    "source": "No records for this period.",
+    "pages": [
+      "Recycling Management"
+    ]
+  },
+  {
+    "source": "No recycle centers in your Harmony",
+    "pages": [
+      "Recycling Management"
+    ]
+  },
+  {
+    "source": "No recycle centers yet.",
+    "pages": [
+      "Recycle Centers"
+    ]
+  },
+  {
+    "source": "No recycling records yet.",
+    "pages": [
+      "Recycling Management"
+    ]
   },
   {
     "source": "No registration forms yet",
@@ -4023,6 +4372,18 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     "source": "NORMALIZED MASTER DATA",
     "pages": [
       "Org Structure Normalized"
+    ]
+  },
+  {
+    "source": "Not in material list:",
+    "pages": [
+      "Recycling Management"
+    ]
+  },
+  {
+    "source": "Notes",
+    "pages": [
+      "Recycling Management"
     ]
   },
   {
@@ -4477,6 +4838,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     ]
   },
   {
+    "source": "Photo attached to comment",
+    "pages": [
+      "Comment Photo"
+    ]
+  },
+  {
     "source": "Photo must be 5 MB or smaller",
     "pages": [
       "Registration Management"
@@ -4502,6 +4869,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     "inlineChinese": "照片已標記。"
   },
   {
+    "source": "Photo unavailable",
+    "pages": [
+      "Comment Photo"
+    ]
+  },
+  {
     "source": "photos",
     "pages": [
       "Story Composer"
@@ -4523,6 +4896,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
       "My Photos"
     ],
     "inlineChinese": "標記您的照片在新聞取消發布後仍可查看，私人新聞的存取限制仍然適用。"
+  },
+  {
+    "source": "Pie chart",
+    "pages": [
+      "Recycling Management"
+    ]
   },
   {
     "source": "Play video",
@@ -4574,6 +4953,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     ]
   },
   {
+    "source": "Preparing photo…",
+    "pages": [
+      "Article Detail"
+    ]
+  },
+  {
     "source": "Preview",
     "pages": [
       "Story Management"
@@ -4610,6 +4995,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     "source": "Previous photo or video",
     "pages": [
       "Article Detail"
+    ]
+  },
+  {
+    "source": "Previous station:",
+    "pages": [
+      "Recycling Management"
     ]
   },
   {
@@ -4756,6 +5147,13 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     ]
   },
   {
+    "source": "Rate (RM/kg)",
+    "pages": [
+      "Materials",
+      "Recycling Management"
+    ]
+  },
+  {
     "source": "Read story",
     "pages": [
       "News Notifications"
@@ -4828,6 +5226,93 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     "source": "Recent newsroom activity",
     "pages": [
       "App"
+    ]
+  },
+  {
+    "source": "Recognize material rows",
+    "pages": [
+      "Recycling Management"
+    ]
+  },
+  {
+    "source": "Recognizing ledger image…",
+    "pages": [
+      "Recycling Management"
+    ]
+  },
+  {
+    "source": "Record date",
+    "pages": [
+      "Recycling Management"
+    ]
+  },
+  {
+    "source": "Records",
+    "pages": [
+      "Recycling Management"
+    ]
+  },
+  {
+    "source": "Records:",
+    "pages": [
+      "Recycling Management"
+    ]
+  },
+  {
+    "source": "Recycle Center",
+    "pages": [
+      "App",
+      "Recycle Centers",
+      "Recycling Management"
+    ]
+  },
+  {
+    "source": "Recycling",
+    "pages": [
+      "App"
+    ],
+    "inlineChinese": "環保回收"
+  },
+  {
+    "source": "RECYCLING",
+    "pages": [
+      "Recycling Management"
+    ]
+  },
+  {
+    "source": "Recycling image capture",
+    "pages": [
+      "Recycling Management"
+    ]
+  },
+  {
+    "source": "Recycling ledger",
+    "pages": [
+      "Recycling Management"
+    ]
+  },
+  {
+    "source": "Recycling record saved",
+    "pages": [
+      "Recycling Management"
+    ]
+  },
+  {
+    "source": "Recycling report",
+    "pages": [
+      "Recycling Management"
+    ]
+  },
+  {
+    "source": "Recycling sections",
+    "pages": [
+      "Recycling Management"
+    ]
+  },
+  {
+    "source": "Recycling station",
+    "pages": [
+      "Recycling Management"
     ]
   },
   {
@@ -4976,8 +5461,15 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     ]
   },
   {
+    "source": "Remove material",
+    "pages": [
+      "Recycling Management"
+    ]
+  },
+  {
     "source": "Remove photo",
     "pages": [
+      "Article Detail",
       "Avatar Tools",
       "Healthcare Admin",
       "Registration Management"
@@ -5015,15 +5507,34 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
   {
     "source": "Replace photo",
     "pages": [
+      "Article Detail",
       "Healthcare Admin",
       "Registration Management"
     ],
     "inlineChinese": "更换照片"
   },
   {
+    "source": "Replace the material rows with newly recognized values?",
+    "pages": [
+      "Recycling Management"
+    ]
+  },
+  {
+    "source": "Report period",
+    "pages": [
+      "Recycling Management"
+    ]
+  },
+  {
     "source": "Reporters",
     "pages": [
       "App"
+    ]
+  },
+  {
+    "source": "Reporting",
+    "pages": [
+      "Recycling Management"
     ]
   },
   {
@@ -5171,6 +5682,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     "inlineChinese": "發布前審閱及核實新聞。"
   },
   {
+    "source": "Review the captured values against the ledger. Net weight and amount are calculated automatically.",
+    "pages": [
+      "Recycling Management"
+    ]
+  },
+  {
     "source": "Review your appointments and event orders.",
     "pages": [
       "Audience"
@@ -5194,6 +5711,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     "source": "Revoked",
     "pages": [
       "Parking Pass Management"
+    ]
+  },
+  {
+    "source": "RM",
+    "pages": [
+      "Materials"
     ]
   },
   {
@@ -5252,7 +5775,10 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
   {
     "source": "Save",
     "pages": [
-      "Audience"
+      "Audience",
+      "Materials",
+      "Recycle Centers",
+      "Recycling Management"
     ]
   },
   {
@@ -5538,6 +6064,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     ]
   },
   {
+    "source": "Select a recycling station",
+    "pages": [
+      "Recycling Management"
+    ]
+  },
+  {
     "source": "Select a user to save the tag immediately.",
     "pages": [
       "Photo Tags"
@@ -5626,6 +6158,18 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     "source": "Select everything",
     "pages": [
       "Role Management"
+    ]
+  },
+  {
+    "source": "Select Harmony",
+    "pages": [
+      "Recycle Centers"
+    ]
+  },
+  {
+    "source": "Select material",
+    "pages": [
+      "Recycling Management"
     ]
   },
   {
@@ -5719,6 +6263,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     ]
   },
   {
+    "source": "SETTINGS / MATERIAL",
+    "pages": [
+      "Materials"
+    ]
+  },
+  {
     "source": "SETTINGS / NEWS CATEGORIES",
     "pages": [
       "News Category Management"
@@ -5735,6 +6285,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     "source": "SETTINGS / ORGANIZATION CHART",
     "pages": [
       "Org Chart Maintenance"
+    ]
+  },
+  {
+    "source": "SETTINGS / RECYCLE CENTER",
+    "pages": [
+      "Recycle Centers"
     ]
   },
   {
@@ -6381,6 +6937,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     ]
   },
   {
+    "source": "Total amount:",
+    "pages": [
+      "Recycling Management"
+    ]
+  },
+  {
     "source": "Total areas",
     "pages": [
       "Area Management"
@@ -6392,6 +6954,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
       "News Category Management"
     ],
     "inlineChinese": "類別總數"
+  },
+  {
+    "source": "Total net weight:",
+    "pages": [
+      "Recycling Management"
+    ]
   },
   {
     "source": "Total passes",
@@ -6430,6 +6998,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     "source": "Total wordings",
     "pages": [
       "Language Mapping Management"
+    ]
+  },
+  {
+    "source": "Totals include available values only. Enter 0 if there is no deduction. Complete all rows before saving.",
+    "pages": [
+      "Recycling Management"
     ]
   },
   {
@@ -6570,6 +7144,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     ]
   },
   {
+    "source": "Upload ledger image",
+    "pages": [
+      "Recycling Management"
+    ]
+  },
+  {
     "source": "Upload photo",
     "pages": [
       "Avatar Tools",
@@ -6577,6 +7157,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
       "Registration Management"
     ],
     "inlineChinese": "上传照片"
+  },
+  {
+    "source": "Uploading a ledger with an empty material list sends the image to OpenAI for recognition.",
+    "pages": [
+      "Recycling Management"
+    ]
   },
   {
     "source": "Uploading…",
@@ -6736,6 +7322,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     ]
   },
   {
+    "source": "View",
+    "pages": [
+      "Recycling Management"
+    ]
+  },
+  {
     "source": "View all",
     "pages": [
       "App"
@@ -6772,6 +7364,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
       "Article Detail"
     ],
     "inlineChinese": "查看照片"
+  },
+  {
+    "source": "View recycling record",
+    "pages": [
+      "Recycling Management"
+    ]
   },
   {
     "source": "View registrations",

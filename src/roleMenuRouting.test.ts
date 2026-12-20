@@ -7,6 +7,11 @@ import {
 } from "../server/roleMenus";
 
 describe("role menu request routing", () => {
+  it("keeps material maintenance separate from recycling lookup", () => {
+    expect(routeMenu("/api/admin/recycling/materials", "GET")).toBe("recycling");
+    expect(routeMenu("/api/admin/materials", "POST")).toBe("settings_materials");
+    expect(routeMenu("/api/admin/materials/id", "DELETE")).toBe("settings_materials");
+  });
   it("uses a saved Admin role profile instead of the unrestricted Admin fallback", () => {
     expect(administratorUsesDefaultMenus([Role.ADMIN], [])).toBe(true);
     expect(
@@ -94,5 +99,12 @@ describe("role menu request routing", () => {
     expect(routeMenu("/api/admin/parking-passes/pass-id", "PATCH")).toBe("parking_passes");
     expect(routeMenu("/api/admin/parking-passes/pass-id", "DELETE")).toBe("parking_passes");
     expect(routeMenu("/api/parking-passes/public-token", "GET")).toBeNull();
+  });
+
+  it("authorizes recycling records and reports through Recycling", () => {
+    expect(routeMenu("/api/admin/recycling", "POST")).toBe("recycling");
+    expect(routeMenu("/api/admin/recycling/report", "GET")).toBe("recycling");
+    expect(routeMenu("/api/admin/recycling/record-id", "PATCH")).toBe("recycling");
+    expect(routeMenu("/api/admin/recycling/record-id", "DELETE")).toBe("recycling");
   });
 });

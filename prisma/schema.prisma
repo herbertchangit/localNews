@@ -84,9 +84,45 @@ model User {
   passkeyChallenges         WebAuthnChallenge[]
   groups                    UserGroup[]          @relation("UserGroupMembers")
   issuedParkingPasses       ParkingPass[]        @relation("ParkingPassIssuer")
+  recyclingRecords          RecyclingRecord[]
   lastLoginAt               DateTime?
   createdAt                 DateTime            @default(now())
   updatedAt                 DateTime            @updatedAt
+}
+
+model RecyclingMaterial {
+  id      String @id @default(cuid())
+  name    String
+  nameKey String @unique
+  rate    Decimal @default(0) @db.Decimal(7, 2)
+}
+
+model RecycleCenter {
+  id             String @id @default(cuid())
+  name           String
+  harmonyGroupId String
+  harmonyGroup   HarmonyGroup @relation(fields: [harmonyGroupId], references: [id], onDelete: Restrict)
+  records        RecyclingRecord[]
+
+  @@unique([harmonyGroupId, name])
+}
+
+model RecyclingRecord {
+  id          String   @id @default(cuid())
+  recordDate  String
+  station     String
+  centerId    String?
+  center      RecycleCenter? @relation(fields: [centerId], references: [id], onDelete: SetNull)
+  notes       String   @default("")
+  image       String
+  lines       Json
+  createdById String
+  createdBy   User     @relation(fields: [createdById], references: [id], onDelete: Restrict)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([recordDate])
+  @@index([createdById])
 }
 
 model ParkingPass {
@@ -295,6 +331,7 @@ model HarmonyGroup {
   users       User[]
   roleProfiles RoleMenuAccess[]
   userGroups  UserGroup[]
+  recycleCenters RecycleCenter[]
   createdAt   DateTime          @default(now())
   updatedAt   DateTime          @updatedAt
 }
@@ -411,6 +448,7 @@ model PhotoUserTag {
 }
 
 model Comment {
+  photo     CommentPhoto?
   id        String   @id @default(cuid())
   body      String
   approved  Boolean  @default(false)
@@ -419,6 +457,12 @@ model Comment {
   articleId String
   article   Article  @relation(fields: [articleId], references: [id])
   createdAt DateTime @default(now())
+}
+
+model CommentPhoto {
+  commentId String @id
+  comment Comment @relation(fields: [commentId], references: [id], onDelete: Cascade)
+  image Bytes
 }
 
 model StoryResponse {

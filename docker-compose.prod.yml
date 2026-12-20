@@ -26,6 +26,9 @@ services:
       JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env.production}
       PORT: 4000
       NODE_ENV: production
+      RECYCLING_OCR_ENABLED: ${RECYCLING_OCR_ENABLED:-false}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      RECYCLING_OCR_MODEL: ${RECYCLING_OCR_MODEL:-gpt-5-mini}
     expose:
       - "4000"
     depends_on:

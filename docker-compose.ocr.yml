@@ -1,0 +1,8 @@
+# Explicit opt-in to outbound API access in production; no additional published ports.
+services:
+  app:
+    networks:
+      - backend
+      - ocr_egress
+networks:
+  ocr_egress: {}

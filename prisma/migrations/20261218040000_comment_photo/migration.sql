@@ -1,0 +1,4 @@
+CREATE TABLE "CommentPhoto" (
+  "commentId" TEXT PRIMARY KEY REFERENCES "Comment"("id") ON UPDATE CASCADE ON DELETE CASCADE,
+  "image" BYTEA NOT NULL
+);
