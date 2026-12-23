@@ -1625,6 +1625,20 @@ app.patch("/api/newsroom/articles/:id/photos/:photoId/tags", auth(newsroomRoles)
   }
   r.json({ ok: true });
 });
+app.get("/api/public/login-news", async (q: Req, r) => {
+  await expirePublishedArticles();
+  r.json(await db.article.findMany({
+    where: { status: ArticleStatus.PUBLISHED, ...(await publishedVisibility(q)) },
+    select: {
+      id: true, title: true, slug: true, excerpt: true, imageUrl: true,
+      storyDate: true, publishedAt: true, harmony: true, views: true,
+      author: { select: { name: true } }, category: { select: { name: true } },
+      photos: { orderBy: articleInclude.photos.orderBy, select: { url: true } },
+    },
+    orderBy: [{ publishedAt: "desc" }, { id: "desc" }],
+    take: 3,
+  }));
+});
 app.get("/api/articles", optionalAuth, async (q: Req, r) => {
   r.vary("Authorization");
   if (q.user) r.set("Cache-Control", "private, no-store");

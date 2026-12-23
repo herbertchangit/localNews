@@ -6,7 +6,9 @@
 .loginPage{isolation:isolate;min-height:100dvh}
 .loginPage>.loginStory{grid-area:1/1/2/-1;min-width:0}
 .loginStory .loginMessage{width:48%}
-.loginPage>.loginPanel{grid-area:1/2;z-index:1;min-width:0;padding:clamp(24px,4vw,56px)}
+.loginPage>.loginPanel{grid-area:1/2;position:relative;z-index:5;min-width:0;padding:clamp(24px,4vw,56px)}
+.loginPage>.loginPanel:has(.loginWindowMoved){pointer-events:none}
+.loginPanel .loginWindowMoved{pointer-events:auto;z-index:1}
 .loginWindow{
   box-sizing:border-box;
   width:min(480px,100%);
@@ -40,4 +42,51 @@
   .loginStory>small{display:none}
   .loginPage>.loginPanel{grid-area:1/1;margin-top:160px;padding:16px}
   .loginPanel .loginLanguageDropdown{flex:0 1 84px}
+}
+.loginStory .loginNews {
+  width:min(46%,400px);margin:20px 0;background:rgba(255,255,255,.5);
+  border-radius:12px;color:#102720;overflow:hidden;
+}
+.loginNewsViewport { display:grid;overflow:hidden }
+.loginNews .loginNewsSlide {
+  grid-area:1/1;min-width:0;margin:0;justify-content:center;
+}
+.loginNewsSlide[aria-hidden=true] { visibility:hidden;pointer-events:none }
+.loginNewsSlide[aria-hidden=false] { animation:loginNewsRoll 10s linear both }
+.loginNewsSlide[data-moving=false],.loginNewsSlide:focus-within {
+  animation-play-state:paused;transform:none!important;
+}
+@media(hover:hover){ .loginNewsSlide:hover { animation-play-state:paused } }
+@keyframes loginNewsRoll {
+  from { transform:translateX(100%) }
+  12%,88% { transform:translateX(0) }
+  to { transform:translateX(-100%) }
+}
+.loginNews .dailyBriefTrack article {
+  display:flex;flex-direction:column;gap:16px;padding:14px;background:transparent;
+  border:0;box-shadow:none;transform:none;overflow-wrap:anywhere;
+}
+.loginNews .dailyBriefTrack .thumb { min-height:0;height:auto;aspect-ratio:1.36;background-size:cover;background-position:center }
+.loginNews .dailyBriefStoryBody { padding:0 4px }
+.loginNews .dailyBriefStoryMeta { justify-content:space-between;flex-wrap:wrap;gap:6px }
+.loginNews .dailyBriefStoryMeta :is(span,.meta) { color:#62241e;border:0;padding:0 }
+.loginNews .dailyBriefTrack h3 { font-size:25px }
+.loginNews .dailyBriefTrack .cardRichSummary,.loginNews .articleFoot span { color:#233b31 }
+.loginNews .dailyBriefStoryFooter { align-items:stretch;flex-direction:column;gap:18px }
+.loginNews .articleFoot { max-width:none }
+.loginNewsMore,.loginNewsControls { display:flex;align-items:center;justify-content:center;gap:10px }
+.loginNewsMore { padding:20px;font-weight:800 }
+.loginNewsControls { border-top:1px solid #123a2d44 }
+.loginNewsControls button { min-width:44px;min-height:44px;cursor:pointer;background:none;border:none;color:inherit;font-weight:700 }
+@media(max-width:800px){
+  .loginPage:has(.loginNews) { display:flex;flex-direction:column;background:#123a2d }
+  .loginPage:has(.loginNews)>.loginStory { display:contents }
+  .loginStory:has(.loginNews)::before,.loginStory:has(.loginNews)::after { display:none }
+  .loginStory:has(.loginNews)>.brand { margin:20px 20px 0;color:white }
+  .loginPage:has(.loginNews)>.loginPanel { margin:0 }
+  .loginStory .loginNews { order:2;width:min(400px,calc(100% - 32px));margin:8px auto 24px }
+}
+@media(prefers-reduced-motion:reduce){
+  .loginNewsSlide[aria-hidden=false] { animation:none }
+  .loginNewsPause { display:none }
 }

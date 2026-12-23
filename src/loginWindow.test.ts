@@ -8,7 +8,7 @@ describe("floating login panel", () => {
     expect(advanceLoginWindowAxis(2, -40, 0.1, 100)).toEqual({ position: 0, velocity: 40 });
     expect(advanceLoginWindowAxis(2, 40, 0.1, 0)).toEqual({ position: 0, velocity: 40 });
   });
-  it("moves after 15 seconds and rolls up after 60 seconds, measured from the last activity", () => {
+  it("rolls up and starts moving after 15 seconds from the last activity", () => {
     vi.useFakeTimers();
     try {
       const dock = vi.fn();
@@ -19,11 +19,9 @@ describe("floating login panel", () => {
       scheduleLoginWindowIdle(dock, collapse);
       vi.advanceTimersByTime(14_999);
       expect(dock).not.toHaveBeenCalled();
-      vi.advanceTimersByTime(1);
-      expect(dock).toHaveBeenCalledTimes(1);
-      vi.advanceTimersByTime(44_999);
       expect(collapse).not.toHaveBeenCalled();
       vi.advanceTimersByTime(1);
+      expect(dock).toHaveBeenCalledTimes(1);
       expect(collapse).toHaveBeenCalledTimes(1);
     } finally {
       vi.useRealTimers();

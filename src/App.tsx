@@ -84,7 +84,7 @@ import {
 } from "./pwaEvents";
 import DoctorSettings from "./DoctorSettings";
 import DoctorAppointments from "./DoctorAppointments";
-import { AudienceHomepageDashboard } from "./Audience";
+import { AudienceHomepageDashboard, AudienceDailyBriefStory } from "./Audience";
 import { PasskeyLoginButton, PasskeySettingsTools } from "./PasskeyTools";
 import CooperationPeople from "./CooperationPeople";
 import RegistrationManagement from "./RegistrationManagement";
@@ -1394,6 +1394,38 @@ function AuthenticatedHeader() {
     </div>
   );
 }
+function LoginNews() {
+  const [stories, setStories] = useState<Article[]>([]);
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/public/login-news", { signal: controller.signal })
+      .then(response => response.ok ? response.json() : [])
+      .then(items => { if (Array.isArray(items)) setStories(items.slice(0, 3)); })
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
+  const advance = () => setIndex(current => (current + 1) % (stories.length + 1));
+  return <section className="loginNews" aria-label="Latest news">
+    <div className="loginNewsViewport">
+      {[...stories, null].map((story, i) => (
+        <div key={story?.id ?? "more"} className="dailyBriefTrack loginNewsSlide"
+          aria-hidden={i !== index} data-moving={!!stories.length && !paused}
+          onAnimationEnd={event => { if (event.target === event.currentTarget) advance(); }}>
+          {story ? <AudienceDailyBriefStory story={{ ...story, content: "" }} index={i} publicPreview />
+            : <Link className="loginNewsMore" to="/">More news click here <ArrowUpRight /></Link>}
+        </div>
+      ))}
+    </div>
+    {!!stories.length && <div className="loginNewsControls">
+      <button type="button" onClick={() => setIndex(current => (current + stories.length) % (stories.length + 1))} aria-label="Previous news">←</button>
+      <button type="button" className="loginNewsPause" onClick={() => setPaused(value => !value)}>{paused ? "Resume news" : "Pause news"}</button>
+      <button type="button" onClick={advance} aria-label="Next news">→</button>
+    </div>}
+  </section>;
+}
+
 function Login() {
   const nav = useNavigate(),
     where = useLocation();
@@ -1505,11 +1537,11 @@ function Login() {
             LOCAL NEWS<small>NEWSROOM OS</small>
           </div>
         </Link>
-        <div className="loginMessage">
+        {!signingUp && !passwordForm && !recovering ? <LoginNews /> : <div className="loginMessage">
           <span>INDEPENDENT JOURNALISM</span>
           <h1>The city’s story starts here.</h1>
           <p>A secure workspace for editors, reporters and newsroom leaders.</p>
-        </div>
+        </div>}
         <small>LOCAL NEWS · CENTRAL DESK</small>
       </section>
       <section className="loginPanel">

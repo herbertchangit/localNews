@@ -1280,14 +1280,16 @@ export function AudienceSettings() {
     </div>
   );
 }
-function AudienceDailyBriefStory({
+export function AudienceDailyBriefStory({
   story,
   index,
   headline = false,
+  publicPreview = false,
 }: {
   story: Story;
   index: number;
   headline?: boolean;
+  publicPreview?: boolean;
 }) {
   const contentUrl = firstHttpUrl(story.content),
     contentPreview = contentUrl ? previewImageForUrl(contentUrl) : null,
@@ -1336,7 +1338,7 @@ function AudienceDailyBriefStory({
               slug={story.slug}
               previewImage={photo}
             />
-            <SaveStoryButton key={story.id} token={token()} articleId={story.id} initiallySaved={story.viewerSaved} />
+            {!publicPreview && <SaveStoryButton key={story.id} token={token()} articleId={story.id} initiallySaved={story.viewerSaved} />}
           </div>
           <div className="articleFoot">
             <b>{story.author.name}</b>

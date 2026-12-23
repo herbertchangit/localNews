@@ -2,15 +2,14 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { ChevronDown, ChevronUp, GripHorizontal } from "lucide-react";
 
 type Position = { x: number; y: number };
-export const loginWindowIdleMs = { move: 15_000, collapse: 60_000 };
+export const loginWindowIdleMs = 15_000;
 
 export function scheduleLoginWindowIdle(move: () => void, collapse: () => void) {
-  const moveTimer = setTimeout(move, loginWindowIdleMs.move);
-  const collapseTimer = setTimeout(collapse, loginWindowIdleMs.collapse);
-  return () => {
-    clearTimeout(moveTimer);
-    clearTimeout(collapseTimer);
-  };
+  const timer = setTimeout(() => {
+    collapse();
+    move();
+  }, loginWindowIdleMs);
+  return () => clearTimeout(timer);
 }
 
 export function advanceLoginWindowAxis(position: number, velocity: number, seconds: number, limit: number) {
@@ -48,7 +47,7 @@ export default function LoginWindow({ children, busy }: { children: ReactNode; b
       const element = panel.current;
       if (!element || drag.current || reducedMotion.matches) return;
       const rect = element.getBoundingClientRect();
-      let x = { position: rect.left, velocity: 46 };
+      let x = { position: rect.left, velocity: -46 };
       let y = { position: rect.top, velocity: 34 };
       let previousTime = performance.now();
       setPosition({ x: x.position, y: y.position });

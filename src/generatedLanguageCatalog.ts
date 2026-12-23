@@ -3116,6 +3116,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     ]
   },
   {
+    "source": "Latest news",
+    "pages": [
+      "App"
+    ]
+  },
+  {
     "source": "Latest security and account-management events",
     "pages": [
       "User Management Full"
@@ -3692,6 +3698,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     "inlineChinese": "更多新聞照片與影片"
   },
   {
+    "source": "More news click here",
+    "pages": [
+      "App"
+    ]
+  },
+  {
     "source": "Move sign-in panel with arrow keys",
     "pages": [
       "Login Window"
@@ -4054,6 +4066,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     "pages": [
       "Account Management",
       "List Pagination"
+    ]
+  },
+  {
+    "source": "Next news",
+    "pages": [
+      "App"
     ]
   },
   {
@@ -4762,6 +4780,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     ]
   },
   {
+    "source": "Pause news",
+    "pages": [
+      "App"
+    ]
+  },
+  {
     "source": "people",
     "pages": [
       "App",
@@ -4989,6 +5013,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     "pages": [
       "Account Management",
       "List Pagination"
+    ]
+  },
+  {
+    "source": "Previous news",
+    "pages": [
+      "App"
     ]
   },
   {
@@ -5642,6 +5672,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
       "News Category Management"
     ],
     "inlineChinese": "還原類別"
+  },
+  {
+    "source": "Resume news",
+    "pages": [
+      "App"
+    ]
   },
   {
     "source": "Return to Local News",
