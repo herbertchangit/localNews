@@ -1413,7 +1413,7 @@ function LoginNews() {
     if (!track || !stories.length || reading) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const first = track.firstElementChild as HTMLElement;
-    const repeat = track.lastElementChild as HTMLElement;
+    const repeat = track.querySelector<HTMLElement>("[data-repeat]")!;
     let frame = 0;
     let position = track.scrollLeft;
     let last = performance.now();
@@ -1444,7 +1444,8 @@ function LoginNews() {
       reduced.removeEventListener("change", start);
     };
   }, [stories, reading]);
-  const cards = stories.length ? [...stories, null, stories[0]] : [null];
+  const sequence = [...stories, null];
+  const cards = stories.length ? [...sequence, ...sequence] : sequence;
   return <section className="loginNews" aria-label="Latest news">
     <div className="loginNewsViewport" ref={viewport} tabIndex={0}
       onPointerEnter={e => { if (e.pointerType === "mouse") setReading(true); }}
@@ -1454,7 +1455,7 @@ function LoginNews() {
       onBlur={() => setReading(false)}>
       {cards.map((story, i) => (
         <div key={i} className="dailyBriefTrack loginNewsSlide" data-repeat={i > stories.length || undefined}>
-          {story ? <AudienceDailyBriefStory story={{ ...story, content: "" }} index={i > stories.length ? 0 : i} publicPreview />
+          {story ? <AudienceDailyBriefStory story={{ ...story, content: "" }} index={i % sequence.length} publicPreview />
             : <Link className="loginNewsMore" to="/">More news click here <ArrowUpRight /></Link>}
         </div>
       ))}
@@ -1581,7 +1582,7 @@ function Login() {
         <small>LOCAL NEWS · CENTRAL DESK</small>
       </section>
       <section className="loginPanel">
-        <LoginWindow busy={busy}>
+        <LoginWindow busy={busy} signIn={!signingUp && !passwordForm && !recovering}>
         {signingUp ? (
           <SignUpForm
             onCancel={() => {

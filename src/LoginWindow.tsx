@@ -16,8 +16,12 @@ export function clampLoginWindow(position: Position, width: number, height: numb
   };
 }
 
-export default function LoginWindow({ children, busy }: { children: ReactNode; busy: boolean }) {
-  const [collapsed, setCollapsed] = useState(false);
+export function initiallyCollapsed(signIn: boolean, mobile: boolean) {
+  return signIn && mobile;
+}
+
+export default function LoginWindow({ children, busy, signIn }: { children: ReactNode; busy: boolean; signIn: boolean }) {
+  const [collapsed, setCollapsed] = useState(() => initiallyCollapsed(signIn, window.matchMedia("(max-width: 699px)").matches));
   const [position, setPosition] = useState<Position | null>(null);
   const panel = useRef<HTMLDivElement>(null);
   const body = useRef<HTMLDivElement>(null);
@@ -35,7 +39,6 @@ export default function LoginWindow({ children, busy }: { children: ReactNode; b
       cancel = scheduleLoginWindowIdle(() => {
         if (drag.current) return reset();
         if (body.current?.contains(document.activeElement)) toggle.current?.focus({ preventScroll: true });
-        setPosition(null);
         setCollapsed(true);
       });
     };
@@ -105,7 +108,7 @@ export default function LoginWindow({ children, busy }: { children: ReactNode; b
       </button>}
       <button type="button" ref={toggle} aria-controls={bodyId} aria-expanded={!collapsed}
         aria-label={collapsed ? "Expand sign-in panel" : "Roll up sign-in panel"}
-        onClick={() => { setPosition(null); setCollapsed(value => !value); }}>
+        onClick={() => setCollapsed(value => !value)}>
         {collapsed ? <ChevronDown aria-hidden="true" /> : <ChevronUp aria-hidden="true" />}
       </button>
     </div>

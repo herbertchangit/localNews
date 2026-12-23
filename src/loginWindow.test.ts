@@ -1,7 +1,12 @@
 import { describe, expect, it, vi } from "vitest";
-import { clampLoginWindow, scheduleLoginWindowIdle } from "./LoginWindow";
+import { clampLoginWindow, initiallyCollapsed, scheduleLoginWindowIdle } from "./LoginWindow";
 
 describe("floating login panel", () => {
+  it("starts only mobile sign-in collapsed", () => {
+    expect(initiallyCollapsed(true, true)).toBe(true);
+    expect(initiallyCollapsed(true, false)).toBe(false);
+    expect(initiallyCollapsed(false, true)).toBe(false);
+  });
   it("rolls up once after 15 seconds from the last activity and stays docked", () => {
     vi.useFakeTimers();
     try {
