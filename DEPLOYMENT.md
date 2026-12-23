@@ -13,6 +13,25 @@ Create an `A` record in the DNS zone for `jingjiqingcheng.com`:
 
 Remove any conflicting `A` or `CNAME` record for `localnews`. Ports 80 and 443 must reach the VPS so Caddy can issue and renew the TLS certificate.
 
+## Shared VPS with existing host Caddy
+
+Use this section instead of the container-Caddy deployment and update commands below.
+Check the active Local News site block (including any imported files) for its
+HTTP reverse proxy target of 127.0.0.1:18080. Verify that no other service owns the port.
+Do not change the other sites, reload Caddy, or start the container proxy.
+
+```sh
+cd /opt/localnews
+docker compose --env-file .env.production -f docker-compose.prod.yml -f docker-compose.ocr.yml -f docker-compose.host-caddy.yml up -d --no-deps --no-build --wait app
+curl -fsS http://127.0.0.1:18080/api/health
+curl -fsS https://localnews.jingjiqingcheng.com/api/health
+```
+
+This reuses the existing app image and database. For future application builds
+replace --no-build with --build and keep all three Compose files in this order.
+The OCR override provides the app's non-internal network. The host-Caddy
+override binds only to IPv4 loopback and disables the bundled proxy by default.
+
 ## First deployment
 
 Install Docker Engine with the Compose plugin on the VPS, then:
