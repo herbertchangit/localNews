@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
   Route,
@@ -1395,9 +1395,8 @@ function AuthenticatedHeader() {
   );
 }
 function LoginNews() {
+  const viewport = useRef<HTMLDivElement>(null);
   const [stories, setStories] = useState<Article[]>([]);
-  const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
   useEffect(() => {
     const controller = new AbortController();
     fetch("/api/public/login-news", { signal: controller.signal })
@@ -1406,23 +1405,60 @@ function LoginNews() {
       .catch(() => {});
     return () => controller.abort();
   }, []);
-  const advance = () => setIndex(current => (current + 1) % (stories.length + 1));
+  const [reading, setReading] = useState(false);
+  const resumeAt = useRef(0);
+  const hold = () => { resumeAt.current = performance.now() + 4000; };
+  useEffect(() => {
+    const track = viewport.current;
+    if (!track || !stories.length || reading) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const first = track.firstElementChild as HTMLElement;
+    const repeat = track.lastElementChild as HTMLElement;
+    let frame = 0;
+    let position = track.scrollLeft;
+    let last = performance.now();
+    const step = (now: number) => {
+      const elapsed = Math.min(now - last, 64);
+      last = now;
+      const cycle = repeat.offsetLeft - first.offsetLeft;
+      if (now < resumeAt.current || Math.abs(track.scrollLeft - position) > 1) {
+        position = track.scrollLeft;
+      } else if (cycle > 0) {
+        position += elapsed * 0.024;
+        if (position >= cycle) {
+          first.scrollTop = repeat.scrollTop;
+          position %= cycle;
+        }
+        track.scrollLeft = position;
+      }
+      frame = requestAnimationFrame(step);
+    };
+    const start = () => {
+      cancelAnimationFrame(frame);
+      if (!reduced.matches) frame = requestAnimationFrame(step);
+    };
+    reduced.addEventListener("change", start);
+    start();
+    return () => {
+      cancelAnimationFrame(frame);
+      reduced.removeEventListener("change", start);
+    };
+  }, [stories, reading]);
+  const cards = stories.length ? [...stories, null, stories[0]] : [null];
   return <section className="loginNews" aria-label="Latest news">
-    <div className="loginNewsViewport">
-      {[...stories, null].map((story, i) => (
-        <div key={story?.id ?? "more"} className="dailyBriefTrack loginNewsSlide"
-          aria-hidden={i !== index} data-moving={!!stories.length && !paused}
-          onAnimationEnd={event => { if (event.target === event.currentTarget) advance(); }}>
-          {story ? <AudienceDailyBriefStory story={{ ...story, content: "" }} index={i} publicPreview />
+    <div className="loginNewsViewport" ref={viewport} tabIndex={0}
+      onPointerEnter={e => { if (e.pointerType === "mouse") setReading(true); }}
+      onPointerLeave={() => setReading(false)}
+      onTouchStart={hold} onTouchMove={hold} onTouchEnd={hold} onWheel={hold}
+      onFocus={e => { if (e.target.matches(":focus-visible")) setReading(true); }}
+      onBlur={() => setReading(false)}>
+      {cards.map((story, i) => (
+        <div key={i} className="dailyBriefTrack loginNewsSlide" data-repeat={i > stories.length || undefined}>
+          {story ? <AudienceDailyBriefStory story={{ ...story, content: "" }} index={i > stories.length ? 0 : i} publicPreview />
             : <Link className="loginNewsMore" to="/">More news click here <ArrowUpRight /></Link>}
         </div>
       ))}
     </div>
-    {!!stories.length && <div className="loginNewsControls">
-      <button type="button" onClick={() => setIndex(current => (current + stories.length) % (stories.length + 1))} aria-label="Previous news">←</button>
-      <button type="button" className="loginNewsPause" onClick={() => setPaused(value => !value)}>{paused ? "Resume news" : "Pause news"}</button>
-      <button type="button" onClick={advance} aria-label="Next news">→</button>
-    </div>}
   </section>;
 }
 

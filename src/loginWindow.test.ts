@@ -1,27 +1,20 @@
 import { describe, expect, it, vi } from "vitest";
-import { advanceLoginWindowAxis, clampLoginWindow, scheduleLoginWindowIdle } from "./LoginWindow";
+import { clampLoginWindow, scheduleLoginWindowIdle } from "./LoginWindow";
 
 describe("floating login panel", () => {
-  it("reverses at viewport edges and still moves along the other axis if space is limited", () => {
-    expect(advanceLoginWindowAxis(98, 40, 0.1, 100)).toEqual({ position: 100, velocity: -40 });
-    expect(advanceLoginWindowAxis(100, -40, 0.1, 100)).toEqual({ position: 96, velocity: -40 });
-    expect(advanceLoginWindowAxis(2, -40, 0.1, 100)).toEqual({ position: 0, velocity: 40 });
-    expect(advanceLoginWindowAxis(2, 40, 0.1, 0)).toEqual({ position: 0, velocity: 40 });
-  });
-  it("rolls up and starts moving after 15 seconds from the last activity", () => {
+  it("rolls up once after 15 seconds from the last activity and stays docked", () => {
     vi.useFakeTimers();
     try {
-      const dock = vi.fn();
       const collapse = vi.fn();
-      const cancel = scheduleLoginWindowIdle(dock, collapse);
+      const cancel = scheduleLoginWindowIdle(collapse);
       vi.advanceTimersByTime(10_000);
       cancel();
-      scheduleLoginWindowIdle(dock, collapse);
+      scheduleLoginWindowIdle(collapse);
       vi.advanceTimersByTime(14_999);
-      expect(dock).not.toHaveBeenCalled();
       expect(collapse).not.toHaveBeenCalled();
       vi.advanceTimersByTime(1);
-      expect(dock).toHaveBeenCalledTimes(1);
+      expect(collapse).toHaveBeenCalledTimes(1);
+      vi.advanceTimersByTime(60_000);
       expect(collapse).toHaveBeenCalledTimes(1);
     } finally {
       vi.useRealTimers();

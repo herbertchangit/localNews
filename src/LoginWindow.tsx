@@ -4,20 +4,9 @@ import { ChevronDown, ChevronUp, GripHorizontal } from "lucide-react";
 type Position = { x: number; y: number };
 export const loginWindowIdleMs = 15_000;
 
-export function scheduleLoginWindowIdle(move: () => void, collapse: () => void) {
-  const timer = setTimeout(() => {
-    collapse();
-    move();
-  }, loginWindowIdleMs);
+export function scheduleLoginWindowIdle(collapse: () => void) {
+  const timer = setTimeout(collapse, loginWindowIdleMs);
   return () => clearTimeout(timer);
-}
-
-export function advanceLoginWindowAxis(position: number, velocity: number, seconds: number, limit: number) {
-  if (limit <= 0) return { position: 0, velocity };
-  const next = position + velocity * seconds;
-  if (next <= 0) return { position: 0, velocity: Math.abs(velocity) };
-  if (next >= limit) return { position: limit, velocity: -Math.abs(velocity) };
-  return { position: next, velocity };
 }
 
 export function clampLoginWindow(position: Position, width: number, height: number, viewportWidth: number, viewportHeight: number): Position {
@@ -37,55 +26,26 @@ export default function LoginWindow({ children, busy }: { children: ReactNode; b
   const bodyId = useId();
 
   useEffect(() => {
-    if (busy) return;
+    if (busy || collapsed) return;
     const events = ["pointermove", "pointerdown", "keydown", "input", "scroll", "focusin", "wheel"] as const;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let frame = 0;
-    let movingFocus = false;
-    let cancelTimers: (() => void) | undefined;
-    const startMoving = () => {
-      const element = panel.current;
-      if (!element || drag.current || reducedMotion.matches) return;
-      const rect = element.getBoundingClientRect();
-      let x = { position: rect.left, velocity: -46 };
-      let y = { position: rect.top, velocity: 34 };
-      let previousTime = performance.now();
-      setPosition({ x: x.position, y: y.position });
-      const animate = (time: number) => {
-        const viewport = document.documentElement;
-        const seconds = Math.max(0, Math.min((time - previousTime) / 1000, 0.05));
-        previousTime = time;
-        x = advanceLoginWindowAxis(x.position, x.velocity, seconds, viewport.clientWidth - element.offsetWidth);
-        y = advanceLoginWindowAxis(y.position, y.velocity, seconds, viewport.clientHeight - element.offsetHeight);
-        setPosition({ x: x.position, y: y.position });
-        frame = window.requestAnimationFrame(animate);
-      };
-      frame = window.requestAnimationFrame(animate);
-    };
-    const reset = () => {
-      if (movingFocus) return;
-      window.cancelAnimationFrame(frame);
-      cancelTimers?.();
-      cancelTimers = scheduleLoginWindowIdle(startMoving, () => {
+    let cancel: (() => void) | undefined;
+    const reset = (event?: Event) => {
+      if (event?.type === "scroll" && event.target instanceof Element && event.target.matches(".loginNewsViewport")) return;
+      cancel?.();
+      cancel = scheduleLoginWindowIdle(() => {
         if (drag.current) return reset();
-        if (body.current?.contains(document.activeElement)) {
-          movingFocus = true;
-          toggle.current?.focus({ preventScroll: true });
-          movingFocus = false;
-        }
+        if (body.current?.contains(document.activeElement)) toggle.current?.focus({ preventScroll: true });
+        setPosition(null);
         setCollapsed(true);
       });
     };
     reset();
     events.forEach(event => window.addEventListener(event, reset, { capture: true, passive: true }));
-    reducedMotion.addEventListener("change", reset);
     return () => {
-      window.cancelAnimationFrame(frame);
-      cancelTimers?.();
+      cancel?.();
       events.forEach(event => window.removeEventListener(event, reset, true));
-      reducedMotion.removeEventListener("change", reset);
     };
-  }, [busy]);
+  }, [busy, collapsed]);
 
   const move = (next: Position) => {
     const element = panel.current;
@@ -114,9 +74,10 @@ export default function LoginWindow({ children, busy }: { children: ReactNode; b
     };
   }, []);
 
-  return <div className={`loginWindow${position ? " loginWindowMoved" : ""}`} ref={panel}
+  return <div className={`loginWindow${position ? " loginWindowMoved" : ""}${collapsed ? " loginDocked" : ""}`} ref={panel}
     style={position ? { left: position.x, top: position.y } : undefined}>
     <div className="loginWindowBar">
+      {collapsed ? <button type="button" className="loginDockTitle" onClick={() => setCollapsed(false)}>Newsroom sign-in</button> :
       <button type="button" className="loginWindowHandle" aria-label="Move sign-in panel with arrow keys"
         onKeyDown={event => {
           const offsets: Record<string, Position> = {
@@ -141,10 +102,10 @@ export default function LoginWindow({ children, busy }: { children: ReactNode; b
         }}
         onLostPointerCapture={() => { drag.current = null; }}>
         <GripHorizontal aria-hidden="true" /> <span>Newsroom sign-in</span>
-      </button>
+      </button>}
       <button type="button" ref={toggle} aria-controls={bodyId} aria-expanded={!collapsed}
         aria-label={collapsed ? "Expand sign-in panel" : "Roll up sign-in panel"}
-        onClick={() => setCollapsed(value => !value)}>
+        onClick={() => { setPosition(null); setCollapsed(value => !value); }}>
         {collapsed ? <ChevronDown aria-hidden="true" /> : <ChevronUp aria-hidden="true" />}
       </button>
     </div>

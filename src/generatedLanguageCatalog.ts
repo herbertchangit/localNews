@@ -4069,12 +4069,6 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     ]
   },
   {
-    "source": "Next news",
-    "pages": [
-      "App"
-    ]
-  },
-  {
     "source": "Next photo or video",
     "pages": [
       "Article Detail"
@@ -4780,12 +4774,6 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     ]
   },
   {
-    "source": "Pause news",
-    "pages": [
-      "App"
-    ]
-  },
-  {
     "source": "people",
     "pages": [
       "App",
@@ -5013,12 +5001,6 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     "pages": [
       "Account Management",
       "List Pagination"
-    ]
-  },
-  {
-    "source": "Previous news",
-    "pages": [
-      "App"
     ]
   },
   {
@@ -5672,12 +5654,6 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
       "News Category Management"
     ],
     "inlineChinese": "還原類別"
-  },
-  {
-    "source": "Resume news",
-    "pages": [
-      "App"
-    ]
   },
   {
     "source": "Return to Local News",
