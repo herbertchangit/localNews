@@ -3,6 +3,9 @@ import { createPortal } from "react-dom";
 import { useLocation } from "react-router-dom";
 import {
   FileText,
+  ChevronLeft,
+  ChevronRight,
+  GripVertical,
   ImagePlus,
   Plus,
   Save,
@@ -10,6 +13,7 @@ import {
   X,
 } from "lucide-react";
 import RichTextEditor from "./RichTextEditor";
+import { reorderStoryMedia } from "./storyMediaOrder";
 import StoryMediaViewControls, { type StoryMediaViewMode } from "./StoryMediaViewControls";
 import { richTextToPlainText } from "./richTextUtils";
 
@@ -156,10 +160,19 @@ function StoryModal({
       visibilityGroupId: "",
     }),
     [photos, setPhotos] = useState<DraftPhoto[]>([]),
+    [dragId, setDragId] = useState(""),
+    [dropId, setDropId] = useState(""),
     [mediaView, setMediaView] = useState<StoryMediaViewMode>("tile"),
     [busy, setBusy] = useState(false),
     [error, setError] = useState("");
   const photoInputRef = useRef<HTMLInputElement>(null);
+  const movePhoto = (from: string, to: string) => {
+    if (!busy) setPhotos((items) => reorderStoryMedia(items, from, to));
+  };
+  const endDrag = () => {
+    setDragId("");
+    setDropId("");
+  };
   const choosePhotos = async (files?: FileList | null) => {
     if (!files?.length) return;
     const incoming = Array.from(files);
@@ -301,8 +314,51 @@ function StoryModal({
           {!!photos.length && (
             <div className={`composerGallery mediaView-${mediaView}`}>
               {photos.map((photo, index) => (
-                <div key={photo.id}>
-                  <img src={photo.dataUrl} alt={`Story preview ${index + 1}`} />
+                <div
+                  key={photo.id}
+                  className={dragId === photo.id ? "dragging" : dropId === photo.id ? "dropTarget" : ""}
+                  onDragOver={(event) => {
+                    if (!dragId || busy) return;
+                    event.preventDefault();
+                    event.dataTransfer.dropEffect = "move";
+                    setDropId(photo.id);
+                  }}
+                  onDragLeave={(event) => {
+                    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDropId("");
+                  }}
+                  onDrop={(event) => {
+                    if (!dragId) return;
+                    event.preventDefault();
+                    movePhoto(dragId, photo.id);
+                    endDrag();
+                  }}
+                >
+                  <div
+                    className="draftPhotoPreview"
+                    draggable={!busy && photos.length > 1}
+                    title="Drag to reorder"
+                    onDragStart={(event) => {
+                      event.dataTransfer.effectAllowed = "move";
+                      event.dataTransfer.setData("application/x-story-photo", photo.id);
+                      setDragId(photo.id);
+                    }}
+                    onDragEnd={endDrag}
+                  >
+                    <img draggable={false} src={photo.dataUrl} alt={`Story preview ${index + 1}`} />
+                    <span><GripVertical />{index + 1}</span>
+                  </div>
+                  {photos.length > 1 && <div className="draftPhotoMoves">
+                    <button type="button" disabled={busy || index === 0}
+                      aria-label={`Move item ${index + 1} earlier`}
+                      onClick={() => movePhoto(photo.id, photos[index - 1].id)}>
+                      <ChevronLeft />
+                    </button>
+                    <button type="button" disabled={busy || index === photos.length - 1}
+                      aria-label={`Move item ${index + 1} later`}
+                      onClick={() => movePhoto(photo.id, photos[index + 1].id)}>
+                      <ChevronRight />
+                    </button>
+                  </div>}
                   <label>
                     Caption / 圖片說明
                     <input

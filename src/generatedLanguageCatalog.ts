@@ -1216,6 +1216,12 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     ]
   },
   {
+    "source": "Close search",
+    "pages": [
+      "News Search"
+    ]
+  },
+  {
     "source": "Close side menu",
     "pages": [
       "Audience"
@@ -1977,6 +1983,7 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
   {
     "source": "Drag to reorder",
     "pages": [
+      "Story Composer",
       "Story Management"
     ]
   },
@@ -4212,6 +4219,13 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     "inlineChinese": "不連結報名"
   },
   {
+    "source": "No matching news in this tab.",
+    "pages": [
+      "App",
+      "Audience"
+    ]
+  },
+  {
     "source": "No matching people found.",
     "pages": [
       "Cooperation People"
@@ -5963,9 +5977,21 @@ export const GENERATED_LANGUAGE_CATALOG: LanguageCatalogEntry[] = [
     ]
   },
   {
+    "source": "Search news",
+    "pages": [
+      "News Search"
+    ]
+  },
+  {
     "source": "Search news categories",
     "pages": [
       "News Category Management"
+    ]
+  },
+  {
+    "source": "Search news…",
+    "pages": [
+      "News Search"
     ]
   },
   {

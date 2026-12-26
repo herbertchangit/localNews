@@ -63,6 +63,7 @@ import StoryComposer from "./StoryComposer";
 import StoryManagement from "./StoryManagement";
 import ArticleDetail from "./ArticleDetail";
 import LoginWindow from "./LoginWindow";
+import { NewsSearchProvider, searchNews, useNewsQuery } from "./NewsSearch";
 import MyPrivateNews from "./MyPrivateNews";
 import PublicHeader from "./PublicHeader";
 import NewsletterSignup from "./NewsletterSignup";
@@ -215,6 +216,7 @@ function DailyBrief({ articles, tab, onSelect, counts }: {
   onSelect: (tab: DailyBriefTab) => void;
   counts: Record<DailyBriefTab, number>;
 }) {
+  const query = useNewsQuery();
   return (
     <section className="latest dailyBrief">
       <div className="sectionTitle">
@@ -231,7 +233,7 @@ function DailyBrief({ articles, tab, onSelect, counts }: {
       <DailyBriefTabs selected={tab} onSelect={onSelect} counts={counts} />
       {!articles.length && (
         <div className="panel emptyState" aria-live="polite">
-          {tab === "future"
+          {query.trim() ? "No matching news in this tab." : tab === "future"
             ? "No future activities in this category."
             : "No up-to-date stories in this category."}
         </div>
@@ -262,8 +264,8 @@ function DailyBrief({ articles, tab, onSelect, counts }: {
               >
                 <div
                   className={"thumb t" + (i % 3) + (photo ? " hasImage" : "")}
-                  style={photo ? { backgroundImage: `url(${photo})` } : undefined}
                 >
+                  {photo && <img className="briefPhoto" loading="lazy" src={photo} alt="" />}
                   <span>{x.category.name}</span>
                 </div>
               </Link>
@@ -364,7 +366,8 @@ function Home() {
       window.clearTimeout(timeout);
     };
   }, [loading]);
-  const storyGroups = splitDailyBriefStories(a);
+  const newsQuery = useNewsQuery();
+  const storyGroups = splitDailyBriefStories(useMemo(() => searchNews(a, newsQuery), [a, newsQuery]));
   return (
     <div>
       <Header
@@ -372,7 +375,7 @@ function Home() {
         selectedCategory={selectedCategory}
         onSelectCategory={setSelectedCategory}
       />
-      <main>
+      <main className="publicNewsMain">
         {loading ? (
           <section className="categoryState" aria-live="polite">
             <span></span>
@@ -2489,10 +2492,13 @@ function SettingsByRole() {
   );
 }
 export default function App() {
+  const { pathname } = useLocation();
   return (
     <>
       <SessionControl />
+      <div aria-hidden="true" className="newsBackdrop" />
       <OrganizationRouteGuard />
+      <NewsSearchProvider key={pathname}>
       <AuthenticatedHeader />
       <Routes>
         <Route path="/" element={<HomeBySession />} />
@@ -2694,6 +2700,7 @@ export default function App() {
           }
         />
       </Routes>
+      </NewsSearchProvider>
       <StoryComposer />
     </>
   );

@@ -1,0 +1,46 @@
+#root { isolation:isolate }
+.newsBackdrop {
+  position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#123a2d;
+}
+.newsBackdrop:before{content:'';position:absolute;inset:0;background:linear-gradient(145deg,transparent 35%,#0b281eaa),repeating-linear-gradient(90deg,transparent 0 12%,#ffffff08 12% 12.4%);pointer-events:none}.newsBackdrop:after{content:'';position:absolute;width:430px;height:430px;border:1px solid #d5b46f55;border-radius:50%;right:-180px;bottom:-110px;box-shadow:0 0 0 80px #d5b46f0a,0 0 0 160px #d5b46f08}
+#root :is(.dash,.articlePage,.publicRegistrationPage,.publicParkingPassPage,.doctorPageShell) {
+  background:transparent;
+}
+#root .dash > .content, .publicNewsMain, .articlePage .articleMain {
+  background:rgba(246,247,243,.93);
+  border-radius:14px;
+  min-width:0;
+}
+#root .dash > .content {
+  width:calc(100% - 2 * var(--page-inset));
+  margin:var(--page-inset) auto;
+}
+#root { --page-inset:clamp(6px,1.4vw,22px) }
+.publicNewsMain,.articlePage .articleMain {
+  width:calc(100% - 2 * var(--page-inset));
+  margin:var(--page-inset) auto;
+}
+.publicNewsMain { max-width:1280px; padding:0 clamp(4px,1.5vw,24px);display:flow-root }
+.articlePage .articleState { background:#f6f7f3 }
+.dailyBriefTrack .thumb:has(> .briefPhoto) {
+  height:auto;min-height:0;aspect-ratio:auto;background:none;
+}
+.dailyBriefTrack .thumb .briefPhoto { display:block;width:100%;height:auto;object-fit:contain }
+.dailyBriefTrack .dailyBriefThumbLink:has(.briefPhoto) { align-self:center }
+.publicSiteHeader .headerActions .newsSearchToggle {
+  display:grid!important;place-items:center;width:36px;height:40px;padding:0;
+  color:#174f3a;background:transparent;border:0;cursor:pointer;
+}
+.publicSiteHeader .newsQuery {
+  position:absolute;right:0;top:100%;z-index:10;
+  width:min(420px,calc(100vw - 36px));padding:13px;
+  background:white;color:#123a2d;font-size:16px;
+  border:1px solid #174f3a;border-radius:6px;box-shadow:0 6px 20px #123a2d33;
+}
+.publicSiteHeader:has(.newsQuery) .headerActions { position:static!important }
+.publicSiteHeader:has(.newsQuery) .headerJingSiMarquee { visibility:hidden }
+.publicSiteHeader .newsSearchToggle[aria-expanded=true] { background:#dce8de;border-radius:50% }
+@media(max-width:850px) {
+  .readerDashboardShell .audienceDashboardHeader:has(.newsSearchToggle) .headerJingSiMarquee { right:118px }
+  .publicSiteHeader:has(.newsSearchToggle) .headerActions { gap:4px }
+}

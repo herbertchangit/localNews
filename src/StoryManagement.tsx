@@ -46,6 +46,7 @@ import {
   richTextToPlainText,
 } from "./richTextUtils";
 import { openStoryComposer } from "./StoryComposer";
+import { reorderStoryMedia } from "./storyMediaOrder";
 import { useAuthorities } from "./menuAccess";
 import ListPagination from "./ListPagination";
 import { STORY_PAGE_SIZE, pageCount, paginate } from "./pagination";
@@ -272,17 +273,7 @@ export default function StoryManagement() {
   };
 
   const reorderMedia = (sourceId: string, targetId: string) => {
-    if (!sourceId || sourceId === targetId) return;
-    setPhotos((items) => {
-      const active = items.filter((item) => !item.removed);
-      const sourceIndex = active.findIndex((item) => item.id === sourceId);
-      const targetIndex = active.findIndex((item) => item.id === targetId);
-      if (sourceIndex < 0 || targetIndex < 0) return items;
-      const [moved] = active.splice(sourceIndex, 1);
-      active.splice(targetIndex, 0, moved);
-      const queue = [...active];
-      return items.map((item) => (item.removed ? item : queue.shift()!));
-    });
+    setPhotos((items) => reorderStoryMedia(items, sourceId, targetId));
   };
 
   const moveMedia = (id: string, direction: -1 | 1) => {

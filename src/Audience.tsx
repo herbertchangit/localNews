@@ -24,6 +24,7 @@ import {
   X,
 } from "lucide-react";
 import RichText from "./RichText";
+import { searchNews, useNewsQuery } from "./NewsSearch";
 import HealthEventBoard from "./HealthEventBoard";
 import DoctorPageShell from "./DoctorPageShell";
 import { firstHttpUrl, firstPhotoUrl, isVideoUrl, previewImageForUrl } from "./richTextUtils";
@@ -1311,8 +1312,9 @@ export function AudienceDailyBriefStory({
       >
         <div
           className={`thumb t${index % 3}${photo ? " hasImage" : ""}`}
-          style={photo ? { backgroundImage: `url(${photo})` } : undefined}
+          style={photo && publicPreview ? { backgroundImage: `url(${photo})` } : undefined}
         >
+          {photo && !publicPreview && <img className="briefPhoto" loading="lazy" src={photo} alt="" />}
           <span>{headline ? "HEADLINE / 頭條" : story.category.name}</span>
         </div>
       </Link>
@@ -1393,7 +1395,8 @@ export function AudienceHomepageDashboard() {
       current = false;
     };
   }, [selectedCategory]);
-  const { current: upToDateStories, future: futureStories } = splitDailyBriefStories(stories),
+  const newsQuery = useNewsQuery();
+  const { current: upToDateStories, future: futureStories } = splitDailyBriefStories(searchNews(stories, newsQuery)),
     tabStories =
       dailyBriefTab === "future" ? futureStories : upToDateStories,
     headline = tabStories.find((story) => story.isHeadline),
@@ -1438,7 +1441,7 @@ export function AudienceHomepageDashboard() {
           <div className="panel emptyState">{error}</div>
         ) : !tabStories.length ? (
           <div className="panel emptyState">
-            {dailyBriefTab === "future"
+            {newsQuery.trim() ? "No matching news in this tab." : dailyBriefTab === "future"
               ? "No future activities in this category."
               : "No up-to-date stories in this category."}
           </div>
